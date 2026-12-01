@@ -3,34 +3,20 @@ using System.Collections.Generic;
 
 namespace SuperMart_Pro.Models
 {
-    public enum CustomerType
-    {
-        Regular = 1,
-        Premium = 2,
-        VIP = 3
-    }
-
-    public enum CustomerStatus
-    {
-        Active = 1,
-        Inactive = 2
-    }
-
     internal class Customer : User
     {
         private string _customerID = string.Empty;
-        private CustomerType _customerType;
         private decimal _loyaltyPoints = 0m;
         private decimal _totalSpent = 0m;
         private decimal _dueAmount = 0m;
-        private CustomerStatus _customerStatus;
         private DateTime? _lastPurchaseDate;
         private ICollection<Sale> _sale;
 
         public Customer()
         {
-            Role = UserRole.Customer;
-            _customerStatus = CustomerStatus.Active;
+            RoleID = 10;
+            RoleName = "Customer";
+            SubRole = "Regular";
             _sale = new HashSet<Sale>();
         }
 
@@ -38,17 +24,20 @@ namespace SuperMart_Pro.Models
             string customerID, string userID, string fullName, DateTime dateOfBirth, string gender, byte[] photo,
             string phoneNumber, string email, string address, string username, string passwordHash,
             bool isActive, string branchID, string securityQuestion1, string securityAnswer1, string securityQuestion2, string securityAnswer2,
-            DateTime? lastLogin, DateTime? lastLogout, decimal loyaltyPoints, decimal totalSpent, decimal dueAmount, CustomerStatus customerStatus)
+            DateTime? lastLogin, DateTime? lastLogout, decimal loyaltyPoints, decimal totalSpent, decimal dueAmount,
+            string subRole = "")
             : base(userID, fullName, dateOfBirth, gender, photo, phoneNumber, email, address,
-                   username, passwordHash, UserRole.Customer, isActive, branchID, securityQuestion1, securityAnswer1, securityQuestion2, securityAnswer2,
-                   lastLogin, lastLogout)
+                   username, passwordHash, 10, isActive, branchID, securityQuestion1, securityAnswer1, securityQuestion2, securityAnswer2,
+                   lastLogin, lastLogout, subRole, "Customer")
         {
             _customerID = customerID;
             _loyaltyPoints = loyaltyPoints;
             _totalSpent = totalSpent;
             _dueAmount = dueAmount;
-            _customerStatus = customerStatus;
-            UpdateCustomerType();
+            if (string.IsNullOrWhiteSpace(SubRole))
+            {
+                UpdateCustomerTier();
+            }
             _sale = new HashSet<Sale>();
         }
 
@@ -58,19 +47,13 @@ namespace SuperMart_Pro.Models
             set { _customerID = value; }
         }
 
-        public CustomerType Type
-        {
-            get { return _customerType; }
-            private set { _customerType = value; }
-        }
-
         public decimal LoyaltyPoints
         {
             get { return _loyaltyPoints; }
             set
             {
                 _loyaltyPoints = value;
-                UpdateCustomerType();
+                UpdateCustomerTier();
             }
         }
 
@@ -86,12 +69,6 @@ namespace SuperMart_Pro.Models
             set { _dueAmount = value; }
         }
 
-        public CustomerStatus Status
-        {
-            get { return _customerStatus; }
-            set { _customerStatus = value; }
-        }
-
         public DateTime? LastPurchaseDate
         {
             get { return _lastPurchaseDate; }
@@ -104,21 +81,19 @@ namespace SuperMart_Pro.Models
             set { _sale = value; }
         }
 
-
-
-        private void UpdateCustomerType()
+        private void UpdateCustomerTier()
         {
             if (_loyaltyPoints >= 2000)
             {
-                _customerType = CustomerType.VIP;
+                SubRole = "VIP";
             }
             else if (_loyaltyPoints >= 1000)
             {
-                _customerType = CustomerType.Premium;
+                SubRole = "Premium";
             }
             else
             {
-                _customerType = CustomerType.Regular;
+                SubRole = "Regular";
             }
         }
     }

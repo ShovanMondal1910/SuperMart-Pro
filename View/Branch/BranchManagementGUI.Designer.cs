@@ -230,7 +230,7 @@ namespace SuperMart_Pro.View.Branch
             formCardPanel.Location = new Point(14, 14);
             formCardPanel.Name = "formCardPanel";
             formCardPanel.Padding = new Padding(16, 14, 16, 14);
-            formCardPanel.Size = new Size(519, 1312);
+            formCardPanel.Size = new Size(519, 1314);
             formCardPanel.TabIndex = 0;
             // 
             // formTable
@@ -350,7 +350,7 @@ namespace SuperMart_Pro.View.Branch
             formTable.RowStyles.Add(new RowStyle());
             formTable.RowStyles.Add(new RowStyle());
             formTable.RowStyles.Add(new RowStyle());
-            formTable.Size = new Size(485, 1282);
+            formTable.Size = new Size(485, 1284);
             formTable.TabIndex = 0;
             // 
             // lblSectionIdentity
@@ -488,7 +488,7 @@ namespace SuperMart_Pro.View.Branch
             BranchTypelabel.AutoSize = true;
             BranchTypelabel.Font = new Font("Times New Roman", 11.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
             BranchTypelabel.ForeColor = Color.FromArgb(40, 48, 60);
-            BranchTypelabel.Location = new Point(37, 183);
+            BranchTypelabel.Location = new Point(37, 184);
             BranchTypelabel.Margin = new Padding(2, 6, 8, 4);
             BranchTypelabel.Name = "BranchTypelabel";
             BranchTypelabel.Size = new Size(105, 19);
@@ -514,7 +514,7 @@ namespace SuperMart_Pro.View.Branch
             BranchTypeErrorlabel.AutoSize = true;
             BranchTypeErrorlabel.Font = new Font("Times New Roman", 9.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
             BranchTypeErrorlabel.ForeColor = Color.Firebrick;
-            BranchTypeErrorlabel.Location = new Point(154, 207);
+            BranchTypeErrorlabel.Location = new Point(154, 209);
             BranchTypeErrorlabel.Margin = new Padding(4, 0, 4, 3);
             BranchTypeErrorlabel.Name = "BranchTypeErrorlabel";
             BranchTypeErrorlabel.Size = new Size(0, 15);
@@ -527,7 +527,7 @@ namespace SuperMart_Pro.View.Branch
             formTable.SetColumnSpan(lblSectionLocation, 2);
             lblSectionLocation.Font = new Font("Times New Roman", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblSectionLocation.ForeColor = Color.FromArgb(20, 28, 44);
-            lblSectionLocation.Location = new Point(4, 239);
+            lblSectionLocation.Location = new Point(4, 241);
             lblSectionLocation.Margin = new Padding(4, 14, 4, 6);
             lblSectionLocation.Name = "lblSectionLocation";
             lblSectionLocation.Size = new Size(67, 19);
@@ -540,7 +540,7 @@ namespace SuperMart_Pro.View.Branch
             BranchAddresslabel.AutoSize = true;
             BranchAddresslabel.Font = new Font("Times New Roman", 11.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
             BranchAddresslabel.ForeColor = Color.FromArgb(40, 48, 60);
-            BranchAddresslabel.Location = new Point(17, 272);
+            BranchAddresslabel.Location = new Point(17, 274);
             BranchAddresslabel.Margin = new Padding(2, 8, 8, 4);
             BranchAddresslabel.Name = "BranchAddresslabel";
             BranchAddresslabel.Size = new Size(125, 19);
@@ -552,7 +552,7 @@ namespace SuperMart_Pro.View.Branch
             BranchAddressrichTextBox.BorderStyle = BorderStyle.FixedSingle;
             BranchAddressrichTextBox.Dock = DockStyle.Fill;
             BranchAddressrichTextBox.Font = new Font("Times New Roman", 11.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            BranchAddressrichTextBox.Location = new Point(154, 268);
+            BranchAddressrichTextBox.Location = new Point(154, 270);
             BranchAddressrichTextBox.Margin = new Padding(4, 4, 4, 3);
             BranchAddressrichTextBox.MaxLength = 255;
             BranchAddressrichTextBox.MinimumSize = new Size(0, 50);
@@ -567,7 +567,7 @@ namespace SuperMart_Pro.View.Branch
             BranchAddressErrorlabel.AutoSize = true;
             BranchAddressErrorlabel.Font = new Font("Times New Roman", 9.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
             BranchAddressErrorlabel.ForeColor = Color.Firebrick;
-            BranchAddressErrorlabel.Location = new Point(154, 321);
+            BranchAddressErrorlabel.Location = new Point(154, 323);
             BranchAddressErrorlabel.Margin = new Padding(4, 0, 4, 3);
             BranchAddressErrorlabel.Name = "BranchAddressErrorlabel";
             BranchAddressErrorlabel.Size = new Size(0, 15);
@@ -580,7 +580,7 @@ namespace SuperMart_Pro.View.Branch
             Citylabel.AutoSize = true;
             Citylabel.Font = new Font("Times New Roman", 11.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
             Citylabel.ForeColor = Color.FromArgb(40, 48, 60);
-            Citylabel.Location = new Point(101, 346);
+            Citylabel.Location = new Point(101, 348);
             Citylabel.Margin = new Padding(2, 6, 8, 4);
             Citylabel.Name = "Citylabel";
             Citylabel.Size = new Size(41, 19);
@@ -592,7 +592,7 @@ namespace SuperMart_Pro.View.Branch
             CitytextBox.BorderStyle = BorderStyle.FixedSingle;
             CitytextBox.Dock = DockStyle.Fill;
             CitytextBox.Font = new Font("Times New Roman", 11.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            CitytextBox.Location = new Point(154, 343);
+            CitytextBox.Location = new Point(154, 345);
             CitytextBox.Margin = new Padding(4, 4, 4, 3);
             CitytextBox.MaxLength = 100;
             CitytextBox.Name = "CitytextBox";
@@ -605,7 +605,7 @@ namespace SuperMart_Pro.View.Branch
             Regionlabel.AutoSize = true;
             Regionlabel.Font = new Font("Times New Roman", 11.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
             Regionlabel.ForeColor = Color.FromArgb(40, 48, 60);
-            Regionlabel.Location = new Point(84, 378);
+            Regionlabel.Location = new Point(84, 380);
             Regionlabel.Margin = new Padding(2, 6, 8, 4);
             Regionlabel.Name = "Regionlabel";
             Regionlabel.Size = new Size(58, 19);
@@ -617,7 +617,7 @@ namespace SuperMart_Pro.View.Branch
             RegiontextBox.BorderStyle = BorderStyle.FixedSingle;
             RegiontextBox.Dock = DockStyle.Fill;
             RegiontextBox.Font = new Font("Times New Roman", 11.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            RegiontextBox.Location = new Point(154, 375);
+            RegiontextBox.Location = new Point(154, 377);
             RegiontextBox.Margin = new Padding(4, 4, 4, 3);
             RegiontextBox.MaxLength = 100;
             RegiontextBox.Name = "RegiontextBox";
@@ -630,7 +630,7 @@ namespace SuperMart_Pro.View.Branch
             Countrylabel.AutoSize = true;
             Countrylabel.Font = new Font("Times New Roman", 11.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
             Countrylabel.ForeColor = Color.FromArgb(40, 48, 60);
-            Countrylabel.Location = new Point(77, 410);
+            Countrylabel.Location = new Point(77, 412);
             Countrylabel.Margin = new Padding(2, 6, 8, 4);
             Countrylabel.Name = "Countrylabel";
             Countrylabel.Size = new Size(65, 19);
@@ -642,7 +642,7 @@ namespace SuperMart_Pro.View.Branch
             CountrytextBox.BorderStyle = BorderStyle.FixedSingle;
             CountrytextBox.Dock = DockStyle.Fill;
             CountrytextBox.Font = new Font("Times New Roman", 11.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            CountrytextBox.Location = new Point(154, 407);
+            CountrytextBox.Location = new Point(154, 409);
             CountrytextBox.Margin = new Padding(4, 4, 4, 3);
             CountrytextBox.MaxLength = 100;
             CountrytextBox.Name = "CountrytextBox";
@@ -655,7 +655,7 @@ namespace SuperMart_Pro.View.Branch
             BranchZiplabel.AutoSize = true;
             BranchZiplabel.Font = new Font("Times New Roman", 11.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
             BranchZiplabel.ForeColor = Color.FromArgb(40, 48, 60);
-            BranchZiplabel.Location = new Point(47, 442);
+            BranchZiplabel.Location = new Point(47, 444);
             BranchZiplabel.Margin = new Padding(2, 6, 8, 4);
             BranchZiplabel.Name = "BranchZiplabel";
             BranchZiplabel.Size = new Size(95, 19);
@@ -667,7 +667,7 @@ namespace SuperMart_Pro.View.Branch
             BranchZiptextBox.BorderStyle = BorderStyle.FixedSingle;
             BranchZiptextBox.Dock = DockStyle.Fill;
             BranchZiptextBox.Font = new Font("Times New Roman", 11.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            BranchZiptextBox.Location = new Point(154, 439);
+            BranchZiptextBox.Location = new Point(154, 441);
             BranchZiptextBox.Margin = new Padding(4, 4, 4, 3);
             BranchZiptextBox.MaxLength = 20;
             BranchZiptextBox.Name = "BranchZiptextBox";
@@ -680,7 +680,7 @@ namespace SuperMart_Pro.View.Branch
             BranchZipErrorlabel.AutoSize = true;
             BranchZipErrorlabel.Font = new Font("Times New Roman", 9.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
             BranchZipErrorlabel.ForeColor = Color.Firebrick;
-            BranchZipErrorlabel.Location = new Point(154, 467);
+            BranchZipErrorlabel.Location = new Point(154, 469);
             BranchZipErrorlabel.Margin = new Padding(4, 0, 4, 3);
             BranchZipErrorlabel.Name = "BranchZipErrorlabel";
             BranchZipErrorlabel.Size = new Size(0, 15);
@@ -693,7 +693,7 @@ namespace SuperMart_Pro.View.Branch
             formTable.SetColumnSpan(lblSectionContact, 2);
             lblSectionContact.Font = new Font("Times New Roman", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblSectionContact.ForeColor = Color.FromArgb(20, 28, 44);
-            lblSectionContact.Location = new Point(4, 499);
+            lblSectionContact.Location = new Point(4, 501);
             lblSectionContact.Margin = new Padding(4, 14, 4, 6);
             lblSectionContact.Name = "lblSectionContact";
             lblSectionContact.Size = new Size(61, 19);
@@ -706,7 +706,7 @@ namespace SuperMart_Pro.View.Branch
             BranchPhonelabel.AutoSize = true;
             BranchPhonelabel.Font = new Font("Times New Roman", 11.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
             BranchPhonelabel.ForeColor = Color.FromArgb(40, 48, 60);
-            BranchPhonelabel.Location = new Point(29, 531);
+            BranchPhonelabel.Location = new Point(29, 533);
             BranchPhonelabel.Margin = new Padding(2, 6, 8, 4);
             BranchPhonelabel.Name = "BranchPhonelabel";
             BranchPhonelabel.Size = new Size(113, 19);
@@ -718,7 +718,7 @@ namespace SuperMart_Pro.View.Branch
             BranchPhonetextBox.BorderStyle = BorderStyle.FixedSingle;
             BranchPhonetextBox.Dock = DockStyle.Fill;
             BranchPhonetextBox.Font = new Font("Times New Roman", 11.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            BranchPhonetextBox.Location = new Point(154, 528);
+            BranchPhonetextBox.Location = new Point(154, 530);
             BranchPhonetextBox.Margin = new Padding(4, 4, 4, 3);
             BranchPhonetextBox.MaxLength = 20;
             BranchPhonetextBox.Name = "BranchPhonetextBox";
@@ -731,7 +731,7 @@ namespace SuperMart_Pro.View.Branch
             BranchPhoneErrorlabel.AutoSize = true;
             BranchPhoneErrorlabel.Font = new Font("Times New Roman", 9.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
             BranchPhoneErrorlabel.ForeColor = Color.Firebrick;
-            BranchPhoneErrorlabel.Location = new Point(154, 556);
+            BranchPhoneErrorlabel.Location = new Point(154, 558);
             BranchPhoneErrorlabel.Margin = new Padding(4, 0, 4, 3);
             BranchPhoneErrorlabel.Name = "BranchPhoneErrorlabel";
             BranchPhoneErrorlabel.Size = new Size(0, 15);
@@ -744,7 +744,7 @@ namespace SuperMart_Pro.View.Branch
             BranchEmaillabel.AutoSize = true;
             BranchEmaillabel.Font = new Font("Times New Roman", 11.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
             BranchEmaillabel.ForeColor = Color.FromArgb(40, 48, 60);
-            BranchEmaillabel.Location = new Point(34, 581);
+            BranchEmaillabel.Location = new Point(34, 583);
             BranchEmaillabel.Margin = new Padding(2, 6, 8, 4);
             BranchEmaillabel.Name = "BranchEmaillabel";
             BranchEmaillabel.Size = new Size(108, 19);
@@ -756,7 +756,7 @@ namespace SuperMart_Pro.View.Branch
             BranchEmailtextBox.BorderStyle = BorderStyle.FixedSingle;
             BranchEmailtextBox.Dock = DockStyle.Fill;
             BranchEmailtextBox.Font = new Font("Times New Roman", 11.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            BranchEmailtextBox.Location = new Point(154, 578);
+            BranchEmailtextBox.Location = new Point(154, 580);
             BranchEmailtextBox.Margin = new Padding(4, 4, 4, 3);
             BranchEmailtextBox.MaxLength = 100;
             BranchEmailtextBox.Name = "BranchEmailtextBox";
@@ -769,7 +769,7 @@ namespace SuperMart_Pro.View.Branch
             BranchEmailErrorlabel.AutoSize = true;
             BranchEmailErrorlabel.Font = new Font("Times New Roman", 9.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
             BranchEmailErrorlabel.ForeColor = Color.Firebrick;
-            BranchEmailErrorlabel.Location = new Point(154, 606);
+            BranchEmailErrorlabel.Location = new Point(154, 608);
             BranchEmailErrorlabel.Margin = new Padding(4, 0, 4, 3);
             BranchEmailErrorlabel.Name = "BranchEmailErrorlabel";
             BranchEmailErrorlabel.Size = new Size(0, 15);
@@ -782,7 +782,7 @@ namespace SuperMart_Pro.View.Branch
             formTable.SetColumnSpan(lblSectionStatus, 2);
             lblSectionStatus.Font = new Font("Times New Roman", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblSectionStatus.ForeColor = Color.FromArgb(20, 28, 44);
-            lblSectionStatus.Location = new Point(4, 638);
+            lblSectionStatus.Location = new Point(4, 640);
             lblSectionStatus.Margin = new Padding(4, 14, 4, 6);
             lblSectionStatus.Name = "lblSectionStatus";
             lblSectionStatus.Size = new Size(126, 19);
@@ -796,7 +796,7 @@ namespace SuperMart_Pro.View.Branch
             IsActivecheckBox.Checked = true;
             IsActivecheckBox.CheckState = CheckState.Checked;
             IsActivecheckBox.Font = new Font("Times New Roman", 11.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            IsActivecheckBox.Location = new Point(154, 667);
+            IsActivecheckBox.Location = new Point(154, 669);
             IsActivecheckBox.Margin = new Padding(4);
             IsActivecheckBox.Name = "IsActivecheckBox";
             IsActivecheckBox.Size = new Size(126, 23);
@@ -810,7 +810,7 @@ namespace SuperMart_Pro.View.Branch
             ManagerIDlabel.AutoSize = true;
             ManagerIDlabel.Font = new Font("Times New Roman", 11.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
             ManagerIDlabel.ForeColor = Color.FromArgb(40, 48, 60);
-            ManagerIDlabel.Location = new Point(52, 701);
+            ManagerIDlabel.Location = new Point(52, 703);
             ManagerIDlabel.Margin = new Padding(2, 6, 8, 4);
             ManagerIDlabel.Name = "ManagerIDlabel";
             ManagerIDlabel.Size = new Size(90, 19);
@@ -822,7 +822,7 @@ namespace SuperMart_Pro.View.Branch
             ManagerIDtextBox.BorderStyle = BorderStyle.FixedSingle;
             ManagerIDtextBox.Dock = DockStyle.Fill;
             ManagerIDtextBox.Font = new Font("Times New Roman", 11.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            ManagerIDtextBox.Location = new Point(154, 698);
+            ManagerIDtextBox.Location = new Point(154, 700);
             ManagerIDtextBox.Margin = new Padding(4, 4, 4, 3);
             ManagerIDtextBox.MaxLength = 50;
             ManagerIDtextBox.Name = "ManagerIDtextBox";
@@ -835,7 +835,7 @@ namespace SuperMart_Pro.View.Branch
             BranchManagerIDErrorlabel.AutoSize = true;
             BranchManagerIDErrorlabel.Font = new Font("Times New Roman", 9.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
             BranchManagerIDErrorlabel.ForeColor = Color.Firebrick;
-            BranchManagerIDErrorlabel.Location = new Point(154, 726);
+            BranchManagerIDErrorlabel.Location = new Point(154, 728);
             BranchManagerIDErrorlabel.Margin = new Padding(4, 0, 4, 3);
             BranchManagerIDErrorlabel.Name = "BranchManagerIDErrorlabel";
             BranchManagerIDErrorlabel.Size = new Size(0, 15);
@@ -848,7 +848,7 @@ namespace SuperMart_Pro.View.Branch
             ParentBranchIDlabel.AutoSize = true;
             ParentBranchIDlabel.Font = new Font("Times New Roman", 11.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
             ParentBranchIDlabel.ForeColor = Color.FromArgb(40, 48, 60);
-            ParentBranchIDlabel.Location = new Point(20, 751);
+            ParentBranchIDlabel.Location = new Point(20, 753);
             ParentBranchIDlabel.Margin = new Padding(2, 6, 8, 4);
             ParentBranchIDlabel.Name = "ParentBranchIDlabel";
             ParentBranchIDlabel.Size = new Size(122, 19);
@@ -860,7 +860,7 @@ namespace SuperMart_Pro.View.Branch
             ParentBranchIDtextBox.BorderStyle = BorderStyle.FixedSingle;
             ParentBranchIDtextBox.Dock = DockStyle.Fill;
             ParentBranchIDtextBox.Font = new Font("Times New Roman", 11.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            ParentBranchIDtextBox.Location = new Point(154, 748);
+            ParentBranchIDtextBox.Location = new Point(154, 750);
             ParentBranchIDtextBox.Margin = new Padding(4, 4, 4, 3);
             ParentBranchIDtextBox.MaxLength = 50;
             ParentBranchIDtextBox.Name = "ParentBranchIDtextBox";
@@ -873,7 +873,7 @@ namespace SuperMart_Pro.View.Branch
             ParentBranchIDErrorlabel.AutoSize = true;
             ParentBranchIDErrorlabel.Font = new Font("Times New Roman", 9.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
             ParentBranchIDErrorlabel.ForeColor = Color.Firebrick;
-            ParentBranchIDErrorlabel.Location = new Point(154, 776);
+            ParentBranchIDErrorlabel.Location = new Point(154, 778);
             ParentBranchIDErrorlabel.Margin = new Padding(4, 0, 4, 3);
             ParentBranchIDErrorlabel.Name = "ParentBranchIDErrorlabel";
             ParentBranchIDErrorlabel.Size = new Size(0, 15);
@@ -886,7 +886,7 @@ namespace SuperMart_Pro.View.Branch
             formTable.SetColumnSpan(lblSectionPos, 2);
             lblSectionPos.Font = new Font("Times New Roman", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblSectionPos.ForeColor = Color.FromArgb(20, 28, 44);
-            lblSectionPos.Location = new Point(4, 808);
+            lblSectionPos.Location = new Point(4, 810);
             lblSectionPos.Margin = new Padding(4, 14, 4, 6);
             lblSectionPos.Name = "lblSectionPos";
             lblSectionPos.Size = new Size(132, 19);
@@ -899,7 +899,7 @@ namespace SuperMart_Pro.View.Branch
             TaxRegistrationNumberlabel.AutoSize = true;
             TaxRegistrationNumberlabel.Font = new Font("Times New Roman", 11.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
             TaxRegistrationNumberlabel.ForeColor = Color.FromArgb(40, 48, 60);
-            TaxRegistrationNumberlabel.Location = new Point(18, 840);
+            TaxRegistrationNumberlabel.Location = new Point(18, 842);
             TaxRegistrationNumberlabel.Margin = new Padding(2, 6, 8, 4);
             TaxRegistrationNumberlabel.Name = "TaxRegistrationNumberlabel";
             TaxRegistrationNumberlabel.Size = new Size(124, 19);
@@ -911,7 +911,7 @@ namespace SuperMart_Pro.View.Branch
             TaxRegistrationNumbertextBox.BorderStyle = BorderStyle.FixedSingle;
             TaxRegistrationNumbertextBox.Dock = DockStyle.Fill;
             TaxRegistrationNumbertextBox.Font = new Font("Times New Roman", 11.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            TaxRegistrationNumbertextBox.Location = new Point(154, 837);
+            TaxRegistrationNumbertextBox.Location = new Point(154, 839);
             TaxRegistrationNumbertextBox.Margin = new Padding(4, 4, 4, 3);
             TaxRegistrationNumbertextBox.MaxLength = 50;
             TaxRegistrationNumbertextBox.Name = "TaxRegistrationNumbertextBox";
@@ -924,7 +924,7 @@ namespace SuperMart_Pro.View.Branch
             DefaultVatPercentlabel.AutoSize = true;
             DefaultVatPercentlabel.Font = new Font("Times New Roman", 11.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
             DefaultVatPercentlabel.ForeColor = Color.FromArgb(40, 48, 60);
-            DefaultVatPercentlabel.Location = new Point(25, 872);
+            DefaultVatPercentlabel.Location = new Point(25, 874);
             DefaultVatPercentlabel.Margin = new Padding(2, 6, 8, 4);
             DefaultVatPercentlabel.Name = "DefaultVatPercentlabel";
             DefaultVatPercentlabel.Size = new Size(117, 19);
@@ -937,7 +937,7 @@ namespace SuperMart_Pro.View.Branch
             DefaultVatPercentnumericUpDown.Dock = DockStyle.Fill;
             DefaultVatPercentnumericUpDown.Font = new Font("Times New Roman", 11.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
             DefaultVatPercentnumericUpDown.Increment = new decimal(new int[] { 5, 0, 0, 65536 });
-            DefaultVatPercentnumericUpDown.Location = new Point(154, 869);
+            DefaultVatPercentnumericUpDown.Location = new Point(154, 871);
             DefaultVatPercentnumericUpDown.Margin = new Padding(4, 4, 4, 3);
             DefaultVatPercentnumericUpDown.Name = "DefaultVatPercentnumericUpDown";
             DefaultVatPercentnumericUpDown.Size = new Size(327, 25);
@@ -949,7 +949,7 @@ namespace SuperMart_Pro.View.Branch
             CurrencyCodelabel.AutoSize = true;
             CurrencyCodelabel.Font = new Font("Times New Roman", 11.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
             CurrencyCodelabel.ForeColor = Color.FromArgb(40, 48, 60);
-            CurrencyCodelabel.Location = new Point(32, 904);
+            CurrencyCodelabel.Location = new Point(32, 906);
             CurrencyCodelabel.Margin = new Padding(2, 6, 8, 4);
             CurrencyCodelabel.Name = "CurrencyCodelabel";
             CurrencyCodelabel.Size = new Size(110, 19);
@@ -962,7 +962,7 @@ namespace SuperMart_Pro.View.Branch
             CurrencyCodetextBox.CharacterCasing = CharacterCasing.Upper;
             CurrencyCodetextBox.Dock = DockStyle.Fill;
             CurrencyCodetextBox.Font = new Font("Times New Roman", 11.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            CurrencyCodetextBox.Location = new Point(154, 901);
+            CurrencyCodetextBox.Location = new Point(154, 903);
             CurrencyCodetextBox.Margin = new Padding(4, 4, 4, 3);
             CurrencyCodetextBox.MaxLength = 3;
             CurrencyCodetextBox.Name = "CurrencyCodetextBox";
@@ -976,7 +976,7 @@ namespace SuperMart_Pro.View.Branch
             CurrencyCodeErrorlabel.AutoSize = true;
             CurrencyCodeErrorlabel.Font = new Font("Times New Roman", 9.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
             CurrencyCodeErrorlabel.ForeColor = Color.Firebrick;
-            CurrencyCodeErrorlabel.Location = new Point(154, 929);
+            CurrencyCodeErrorlabel.Location = new Point(154, 931);
             CurrencyCodeErrorlabel.Margin = new Padding(4, 0, 4, 3);
             CurrencyCodeErrorlabel.Name = "CurrencyCodeErrorlabel";
             CurrencyCodeErrorlabel.Size = new Size(0, 15);
@@ -989,7 +989,7 @@ namespace SuperMart_Pro.View.Branch
             ReceiptHeaderlabel.AutoSize = true;
             ReceiptHeaderlabel.Font = new Font("Times New Roman", 11.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
             ReceiptHeaderlabel.ForeColor = Color.FromArgb(40, 48, 60);
-            ReceiptHeaderlabel.Location = new Point(31, 955);
+            ReceiptHeaderlabel.Location = new Point(31, 957);
             ReceiptHeaderlabel.Margin = new Padding(2, 8, 8, 4);
             ReceiptHeaderlabel.Name = "ReceiptHeaderlabel";
             ReceiptHeaderlabel.Size = new Size(111, 19);
@@ -1001,7 +1001,7 @@ namespace SuperMart_Pro.View.Branch
             ReceiptHeaderrichTextBox.BorderStyle = BorderStyle.FixedSingle;
             ReceiptHeaderrichTextBox.Dock = DockStyle.Fill;
             ReceiptHeaderrichTextBox.Font = new Font("Times New Roman", 11.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            ReceiptHeaderrichTextBox.Location = new Point(154, 951);
+            ReceiptHeaderrichTextBox.Location = new Point(154, 953);
             ReceiptHeaderrichTextBox.Margin = new Padding(4, 4, 4, 3);
             ReceiptHeaderrichTextBox.MinimumSize = new Size(0, 42);
             ReceiptHeaderrichTextBox.Name = "ReceiptHeaderrichTextBox";
@@ -1015,7 +1015,7 @@ namespace SuperMart_Pro.View.Branch
             ReceiptFooterlabel.AutoSize = true;
             ReceiptFooterlabel.Font = new Font("Times New Roman", 11.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
             ReceiptFooterlabel.ForeColor = Color.FromArgb(40, 48, 60);
-            ReceiptFooterlabel.Location = new Point(35, 1004);
+            ReceiptFooterlabel.Location = new Point(35, 1006);
             ReceiptFooterlabel.Margin = new Padding(2, 8, 8, 4);
             ReceiptFooterlabel.Name = "ReceiptFooterlabel";
             ReceiptFooterlabel.Size = new Size(107, 19);
@@ -1027,7 +1027,7 @@ namespace SuperMart_Pro.View.Branch
             ReceiptFooterrichTextBox.BorderStyle = BorderStyle.FixedSingle;
             ReceiptFooterrichTextBox.Dock = DockStyle.Fill;
             ReceiptFooterrichTextBox.Font = new Font("Times New Roman", 11.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            ReceiptFooterrichTextBox.Location = new Point(154, 1000);
+            ReceiptFooterrichTextBox.Location = new Point(154, 1002);
             ReceiptFooterrichTextBox.Margin = new Padding(4, 4, 4, 3);
             ReceiptFooterrichTextBox.MinimumSize = new Size(0, 42);
             ReceiptFooterrichTextBox.Name = "ReceiptFooterrichTextBox";
@@ -1041,7 +1041,7 @@ namespace SuperMart_Pro.View.Branch
             formTable.SetColumnSpan(lblSectionOperations, 2);
             lblSectionOperations.Font = new Font("Times New Roman", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblSectionOperations.ForeColor = Color.FromArgb(20, 28, 44);
-            lblSectionOperations.Location = new Point(4, 1059);
+            lblSectionOperations.Location = new Point(4, 1061);
             lblSectionOperations.Margin = new Padding(4, 14, 4, 6);
             lblSectionOperations.Name = "lblSectionOperations";
             lblSectionOperations.Size = new Size(150, 19);
@@ -1054,7 +1054,7 @@ namespace SuperMart_Pro.View.Branch
             OpeningDatelabel.AutoSize = true;
             OpeningDatelabel.Font = new Font("Times New Roman", 11.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
             OpeningDatelabel.ForeColor = Color.FromArgb(40, 48, 60);
-            OpeningDatelabel.Location = new Point(12, 1091);
+            OpeningDatelabel.Location = new Point(12, 1093);
             OpeningDatelabel.Margin = new Padding(2, 6, 8, 4);
             OpeningDatelabel.Name = "OpeningDatelabel";
             OpeningDatelabel.Size = new Size(130, 19);
@@ -1073,7 +1073,7 @@ namespace SuperMart_Pro.View.Branch
             datesRowTable.Controls.Add(ClosingDatelabel, 1, 0);
             datesRowTable.Controls.Add(ClosingDatedateTimePicker, 2, 0);
             datesRowTable.Dock = DockStyle.Fill;
-            datesRowTable.Location = new Point(154, 1088);
+            datesRowTable.Location = new Point(154, 1090);
             datesRowTable.Margin = new Padding(4, 4, 4, 3);
             datesRowTable.Name = "datesRowTable";
             datesRowTable.RowCount = 1;
@@ -1125,7 +1125,7 @@ namespace SuperMart_Pro.View.Branch
             ClosingDateErrorlabel.AutoSize = true;
             ClosingDateErrorlabel.Font = new Font("Times New Roman", 9.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
             ClosingDateErrorlabel.ForeColor = Color.Firebrick;
-            ClosingDateErrorlabel.Location = new Point(154, 1116);
+            ClosingDateErrorlabel.Location = new Point(154, 1118);
             ClosingDateErrorlabel.Margin = new Padding(4, 0, 4, 3);
             ClosingDateErrorlabel.Name = "ClosingDateErrorlabel";
             ClosingDateErrorlabel.Size = new Size(0, 15);
@@ -1138,7 +1138,7 @@ namespace SuperMart_Pro.View.Branch
             OpeningTimelabel.AutoSize = true;
             OpeningTimelabel.Font = new Font("Times New Roman", 11.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
             OpeningTimelabel.ForeColor = Color.FromArgb(40, 48, 60);
-            OpeningTimelabel.Location = new Point(12, 1141);
+            OpeningTimelabel.Location = new Point(12, 1143);
             OpeningTimelabel.Margin = new Padding(2, 6, 8, 4);
             OpeningTimelabel.Name = "OpeningTimelabel";
             OpeningTimelabel.Size = new Size(130, 19);
@@ -1157,7 +1157,7 @@ namespace SuperMart_Pro.View.Branch
             timesRowTable.Controls.Add(ClosingTimelabel, 1, 0);
             timesRowTable.Controls.Add(ClosingTimedateTimePicker, 2, 0);
             timesRowTable.Dock = DockStyle.Fill;
-            timesRowTable.Location = new Point(154, 1138);
+            timesRowTable.Location = new Point(154, 1140);
             timesRowTable.Margin = new Padding(4, 4, 4, 3);
             timesRowTable.Name = "timesRowTable";
             timesRowTable.RowCount = 1;
@@ -1211,7 +1211,7 @@ namespace SuperMart_Pro.View.Branch
             TerminalCountlabel.AutoSize = true;
             TerminalCountlabel.Font = new Font("Times New Roman", 11.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
             TerminalCountlabel.ForeColor = Color.FromArgb(40, 48, 60);
-            TerminalCountlabel.Location = new Point(34, 1173);
+            TerminalCountlabel.Location = new Point(34, 1175);
             TerminalCountlabel.Margin = new Padding(2, 6, 8, 4);
             TerminalCountlabel.Name = "TerminalCountlabel";
             TerminalCountlabel.Size = new Size(108, 19);
@@ -1222,7 +1222,7 @@ namespace SuperMart_Pro.View.Branch
             // 
             TerminalCountnumericUpDown.Dock = DockStyle.Fill;
             TerminalCountnumericUpDown.Font = new Font("Times New Roman", 11.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            TerminalCountnumericUpDown.Location = new Point(154, 1170);
+            TerminalCountnumericUpDown.Location = new Point(154, 1172);
             TerminalCountnumericUpDown.Margin = new Padding(4, 4, 4, 3);
             TerminalCountnumericUpDown.Maximum = new decimal(new int[] { 1000, 0, 0, 0 });
             TerminalCountnumericUpDown.Name = "TerminalCountnumericUpDown";
@@ -1235,7 +1235,7 @@ namespace SuperMart_Pro.View.Branch
             Noteslabel.AutoSize = true;
             Noteslabel.Font = new Font("Times New Roman", 11.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
             Noteslabel.ForeColor = Color.FromArgb(40, 48, 60);
-            Noteslabel.Location = new Point(89, 1206);
+            Noteslabel.Location = new Point(89, 1208);
             Noteslabel.Margin = new Padding(2, 8, 8, 4);
             Noteslabel.Name = "Noteslabel";
             Noteslabel.Size = new Size(53, 19);
@@ -1247,7 +1247,7 @@ namespace SuperMart_Pro.View.Branch
             NotesrichTextBox.BorderStyle = BorderStyle.FixedSingle;
             NotesrichTextBox.Dock = DockStyle.Fill;
             NotesrichTextBox.Font = new Font("Times New Roman", 11.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            NotesrichTextBox.Location = new Point(154, 1202);
+            NotesrichTextBox.Location = new Point(154, 1204);
             NotesrichTextBox.Margin = new Padding(4, 4, 4, 3);
             NotesrichTextBox.MinimumSize = new Size(0, 48);
             NotesrichTextBox.Name = "NotesrichTextBox";
@@ -1261,7 +1261,7 @@ namespace SuperMart_Pro.View.Branch
             formTable.SetColumnSpan(auditInfoLabel, 2);
             auditInfoLabel.Font = new Font("Times New Roman", 9.5F, FontStyle.Italic, GraphicsUnit.Point, 0);
             auditInfoLabel.ForeColor = Color.FromArgb(110, 120, 135);
-            auditInfoLabel.Location = new Point(4, 1265);
+            auditInfoLabel.Location = new Point(4, 1267);
             auditInfoLabel.Margin = new Padding(4, 12, 4, 2);
             auditInfoLabel.Name = "auditInfoLabel";
             auditInfoLabel.Size = new Size(0, 15);

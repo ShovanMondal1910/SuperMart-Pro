@@ -2,16 +2,9 @@ using System;
 
 namespace SuperMart_Pro.Models
 {
-    public enum ManagerType
-    {
-        BranchManager = 1,
-        RegionalManager = 2
-    }
-
     internal class Manager : User
     {
         private string _managerID = string.Empty;
-        private ManagerType _managerType;
         private bool _canManageStaff;
         private bool _canManageInventory;
         private bool _canApprovePurchases;
@@ -19,21 +12,20 @@ namespace SuperMart_Pro.Models
 
         public Manager()
         {
-            Role = UserRole.Manager;
-            _managerType = ManagerType.BranchManager;
+            RoleID = 2;
+            RoleName = "Manager";
         }
 
-        public Manager(string managerID, ManagerType managerType, string userID, string fullName, DateTime dateOfBirth,
+        public Manager(string managerID, string userID, string fullName, DateTime dateOfBirth,
             string gender, byte[] photo, string phoneNumber, string email, string address, string username,
             string passwordHash, bool isActive, string branchID, string securityQuestion1, string securityAnswer1, string securityQuestion2, string securityAnswer2,
             DateTime? lastLogin, DateTime? lastLogout, bool canManageStaff, bool canManageInventory, bool canApprovePurchases,
-            bool canViewBranchReports)
+            bool canViewBranchReports, string subRole = "")
             : base(userID, fullName, dateOfBirth, gender, photo, phoneNumber, email, address,
-                   username, passwordHash, UserRole.Manager, isActive, branchID, securityQuestion1, securityAnswer1, securityQuestion2, securityAnswer2,
-                   lastLogin, lastLogout)
+                   username, passwordHash, 2, isActive, branchID, securityQuestion1, securityAnswer1, securityQuestion2, securityAnswer2,
+                   lastLogin, lastLogout, subRole, "Manager")
         {
             _managerID = managerID;
-            _managerType = managerType;
             _canManageStaff = canManageStaff;
             _canManageInventory = canManageInventory;
             _canApprovePurchases = canApprovePurchases;
@@ -44,12 +36,6 @@ namespace SuperMart_Pro.Models
         {
             get { return _managerID; }
             set { _managerID = value; }
-        }
-
-        public ManagerType Type
-        {
-            get { return _managerType; }
-            set { _managerType = value; }
         }
 
         public bool CanManageStaff
