@@ -12,7 +12,7 @@ namespace SuperMart_Pro.Models
 
         public Manager()
         {
-            RoleID = 2;
+            RoleID = "R-002";
             RoleName = "Manager";
         }
 
@@ -22,7 +22,7 @@ namespace SuperMart_Pro.Models
             DateTime? lastLogin, DateTime? lastLogout, bool canManageStaff, bool canManageInventory, bool canApprovePurchases,
             bool canViewBranchReports, string subRole = "")
             : base(userID, fullName, dateOfBirth, gender, photo, phoneNumber, email, address,
-                   username, passwordHash, 2, isActive, branchID, securityQuestion1, securityAnswer1, securityQuestion2, securityAnswer2,
+                   username, passwordHash, "R-002", isActive, branchID, securityQuestion1, securityAnswer1, securityQuestion2, securityAnswer2,
                    lastLogin, lastLogout, subRole, "Manager")
         {
             _managerID = managerID;

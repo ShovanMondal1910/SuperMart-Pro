@@ -20,7 +20,7 @@ namespace SuperMart_Pro.Models
         // Account & Database-Driven Role Info
         private string _username = string.Empty;
         private string _passwordHash = string.Empty;
-        private int _roleID;
+        private string _roleID = string.Empty;
         private string _roleName = string.Empty;
         private string _subRole = string.Empty;
         private bool _isActive = true;
@@ -51,7 +51,7 @@ namespace SuperMart_Pro.Models
             string address,
             string username,
             string passwordHash,
-            int roleID,
+            string roleID,
             bool isActive,
             string branchID,
             string securityQuestion1,
@@ -75,7 +75,7 @@ namespace SuperMart_Pro.Models
             _address = address;
             _username = username;
             _passwordHash = passwordHash;
-            _roleID = roleID;
+            _roleID = roleID ?? string.Empty;
             _roleName = roleName;
             _subRole = subRole;
             _isActive = isActive;
@@ -162,10 +162,10 @@ namespace SuperMart_Pro.Models
         }
 
         /// <summary>Foreign key referencing "UserRoles"."RoleID" in PostgreSQL.</summary>
-        public int RoleID
+        public string RoleID
         {
             get => _roleID;
-            set => _roleID = value;
+            set => _roleID = value ?? string.Empty;
         }
 
         /// <summary>Display/lookup role name from "UserRoles"."RoleName".</summary>
@@ -175,7 +175,7 @@ namespace SuperMart_Pro.Models
             set => _roleName = value;
         }
 
-        /// <summary>Foreign key referencing "SubRoles"."SubRoleCode" in PostgreSQL.</summary>
+        /// <summary>Foreign key referencing "SubRoles"."SubRoleID" in PostgreSQL.</summary>
         public string SubRole
         {
             get => _subRole;

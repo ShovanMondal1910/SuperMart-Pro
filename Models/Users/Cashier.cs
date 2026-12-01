@@ -11,7 +11,7 @@ namespace SuperMart_Pro.Models
 
         public Cashier()
         {
-            RoleID = 3;
+            RoleID = "R-003";
             RoleName = "Cashier";
         }
 
@@ -20,7 +20,7 @@ namespace SuperMart_Pro.Models
             string passwordHash, bool isActive, string branchID, string securityQuestion1, string securityAnswer1, string securityQuestion2, string securityAnswer2,
             DateTime? lastLogin, DateTime? lastLogout, bool canProcessSales, bool canProcessReturns, bool canManageStock, string subRole = "")
             : base(userID, fullName, dateOfBirth, gender, photo, phoneNumber, email, address,
-                   username, passwordHash, 3, isActive, branchID, securityQuestion1, securityAnswer1, securityQuestion2, securityAnswer2,
+                   username, passwordHash, "R-003", isActive, branchID, securityQuestion1, securityAnswer1, securityQuestion2, securityAnswer2,
                    lastLogin, lastLogout, subRole, "Cashier")
         {
             _cashierID = cashierID;

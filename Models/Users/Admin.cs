@@ -11,7 +11,7 @@ namespace SuperMart_Pro.Models
 
         public Admin()
         {
-            RoleID = 1;
+            RoleID = "R-001";
             RoleName = "Admin";
         }
 
@@ -20,7 +20,7 @@ namespace SuperMart_Pro.Models
             bool isActive, string branchID, string securityQuestion1, string securityAnswer1, string securityQuestion2, string securityAnswer2, DateTime? lastLogin, DateTime? lastLogout,
             bool canManageUsers, bool canManageBranches, bool canViewReports, string subRole = "")
             : base(userID, fullName, dateOfBirth, gender, photo, phoneNumber, email, address,
-                   username, passwordHash, 1, isActive, branchID, securityQuestion1, securityAnswer1, securityQuestion2, securityAnswer2, lastLogin, lastLogout, subRole, "Admin")
+                   username, passwordHash, "R-001", isActive, branchID, securityQuestion1, securityAnswer1, securityQuestion2, securityAnswer2, lastLogin, lastLogout, subRole, "Admin")
         {
             _adminID = adminID;
             _canManageUsers = canManageUsers;
