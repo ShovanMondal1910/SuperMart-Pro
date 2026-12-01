@@ -1,5 +1,8 @@
-using SuperMart_Pro.Models;
+using SuperMart_Pro.Controllers;
+using SuperMart_Pro.IDGenarator;
 using System;
+using System.Drawing;
+using System.Text.RegularExpressions;
 using System.Windows.Forms;
 
 namespace SuperMart_Pro.View.Branch
@@ -10,29 +13,94 @@ namespace SuperMart_Pro.View.Branch
         {
             InitializeComponent();
             GenerateAndSetBranchID();
+            PreventMouseWheelValueChange(DefaultVatPercentnumericUpDown, mainScrollPanel);
+            PreventMouseWheelValueChange(TerminalCountnumericUpDown, mainScrollPanel);
+            PreventMouseWheelValueChange(BranchTypecomboBox, mainScrollPanel);
+            Load += AddBranchGUI_Load;
+            Resize += (_, _) => AdjustDesktopMargins();
+        }
+
+        private static void PreventMouseWheelValueChange(Control control, ScrollableControl scrollHost)
+        {
+            control.MouseWheel += (_, e) =>
+            {
+                if (control is ComboBox combo && combo.DroppedDown) return;
+
+                if (e is HandledMouseEventArgs handled)
+                    handled.Handled = true;
+
+                if (scrollHost.VerticalScroll.Visible)
+                {
+                    int current = -scrollHost.AutoScrollPosition.Y;
+                    int next = Math.Clamp(current - e.Delta / 3, 0, scrollHost.VerticalScroll.Maximum);
+                    scrollHost.AutoScrollPosition = new Point(-scrollHost.AutoScrollPosition.X, next);
+                }
+            };
+        }
+
+        private void AddBranchGUI_Load(object? sender, EventArgs e)
+        {
+            ResetDefaultScheduleValues();
+            AdjustDesktopMargins();
+        }
+
+        private void AdjustDesktopMargins()
+        {
+            int width = mainScrollPanel.ClientSize.Width;
+            if (width <= 0) return;
+
+            // Fill desktop PC and laptop screens edge-to-edge; center comfortably only on very wide ultrawide displays
+            int sidePadding = width > 2048 ? Math.Max(32, (width - 1920) / 2) : 28;
+            mainScrollPanel.Padding = new Padding(sidePadding, 18, sidePadding, 18);
         }
 
         private void Savebutton_Click(object sender, EventArgs e)
         {
-            // Validate inputs
             if (!ValidateInputs())
             {
                 return;
             }
 
             var branch = new Models.Branch(
+                // Identity & Classification
                 branchID: BranchIDtextBox.Text.Trim(),
+                branchCode: BranchCodetextBox.Text.Trim(),
                 branchName: BranchNametextBox.Text.Trim(),
                 branchType: BranchTypecomboBox.SelectedItem?.ToString() ?? string.Empty,
+
+                // Location
                 branchAddress: BranchAddressrichTextBox.Text.Trim(),
+                city: CitytextBox.Text.Trim(),
+                region: RegiontextBox.Text.Trim(),
+                country: CountrytextBox.Text.Trim(),
                 branchZip: BranchZiptextBox.Text.Trim(),
+
+                // Contact
                 branchPhone: BranchPhonetextBox.Text.Trim(),
                 branchEmail: BranchEmailtextBox.Text.Trim(),
+
+                // Status & Hierarchy
                 isActive: IsActivecheckBox.Checked,
-                managerID: ManagerIDtextBox.Text.Trim()
+                managerID: ManagerIDtextBox.Text.Trim(),
+                parentBranchID: ParentBranchIDtextBox.Text.Trim(),
+
+                // POS, Tax & Receipt
+                taxRegistrationNumber: TaxRegistrationNumbertextBox.Text.Trim(),
+                defaultVatPercent: DefaultVatPercentnumericUpDown.Value,
+                currencyCode: CurrencyCodetextBox.Text.Trim().ToUpperInvariant(),
+                receiptHeader: ReceiptHeaderrichTextBox.Text.Trim(),
+                receiptFooter: ReceiptFooterrichTextBox.Text.Trim(),
+
+                // Operations & Capacity
+                openingDate: OpeningDatedateTimePicker.Checked ? OpeningDatedateTimePicker.Value.Date : null,
+                closingDate: ClosingDatedateTimePicker.Checked ? ClosingDatedateTimePicker.Value.Date : null,
+                openingTime: OpeningTimedateTimePicker.Checked ? OpeningTimedateTimePicker.Value.TimeOfDay : null,
+                closingTime: ClosingTimedateTimePicker.Checked ? ClosingTimedateTimePicker.Value.TimeOfDay : null,
+                terminalCount: (int)TerminalCountnumericUpDown.Value,
+                notes: NotesrichTextBox.Text.Trim()
             );
 
-            if (Controllers.BranchController.AddBranch(branch, out string errorMessage))
+            if (BranchController.AddBranch(branch, out string errorMessage))
             {
                 MessageBox.Show("Branch saved successfully.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 ClearFields();
@@ -43,129 +111,193 @@ namespace SuperMart_Pro.View.Branch
             }
         }
 
-        // Clears all input fields
         private void Clearbutton_Click(object sender, EventArgs e)
         {
             ClearFields();
         }
 
-        // Closes the form without saving
         private void Cancelbutton_Click(object sender, EventArgs e)
         {
             Close();
         }
 
-        // Validates user inputs and sets error labels accordingly
+        // Validates user inputs in the same field sequence as Models.Branch and Database/Branch.sql
         private bool ValidateInputs()
         {
             ClearErrorLabels();
             bool isValid = true;
+            Control? firstInvalidControl = null;
 
-            if (string.IsNullOrWhiteSpace(BranchIDtextBox.Text))
+            void FlagInvalid(Control input, Label errorLabel, string message)
             {
-                BranchIDErrorlabel.Text = "* Branch ID is required.";
+                SetFieldError(errorLabel, message);
+                firstInvalidControl ??= input;
                 isValid = false;
             }
+
+            string branchID = BranchIDtextBox.Text.Trim();
+            if (string.IsNullOrWhiteSpace(branchID))
+                FlagInvalid(BranchIDtextBox, BranchIDErrorlabel, "* Branch ID is required.");
+            else if (BranchController.IsBranchIDExists(branchID))
+                FlagInvalid(BranchIDtextBox, BranchIDErrorlabel, "* Branch ID already exists.");
+
+            string branchCode = BranchCodetextBox.Text.Trim();
+            if (!string.IsNullOrWhiteSpace(branchCode))
+            {
+                if (!Regex.IsMatch(branchCode, @"^[A-Za-z0-9\-_]{2,30}$"))
+                    FlagInvalid(BranchCodetextBox, BranchCodeErrorlabel, "* Code must be 2-30 alphanumeric, '-', or '_' characters.");
+                else if (BranchController.IsBranchCodeExists(branchCode))
+                    FlagInvalid(BranchCodetextBox, BranchCodeErrorlabel, "* Branch Code already exists.");
+            }
+
             if (string.IsNullOrWhiteSpace(BranchNametextBox.Text))
-            {
-                BranchNameErrorlabel.Text = "* Branch Name is required.";
-                isValid = false;
-            }
+                FlagInvalid(BranchNametextBox, BranchNameErrorlabel, "* Branch Name is required.");
+
             if (BranchTypecomboBox.SelectedIndex == -1)
+                FlagInvalid(BranchTypecomboBox, BranchTypeErrorlabel, "* Branch Type is required.");
+
+            string address = BranchAddressrichTextBox.Text.Trim();
+            if (string.IsNullOrWhiteSpace(address))
+                FlagInvalid(BranchAddressrichTextBox, BranchAddressErrorlabel, "* Branch Address is required.");
+            else if (BranchController.IsAddressExists(address))
+                FlagInvalid(BranchAddressrichTextBox, BranchAddressErrorlabel, "* Branch Address already exists.");
+
+            string zip = BranchZiptextBox.Text.Trim();
+            if (string.IsNullOrWhiteSpace(zip))
+                FlagInvalid(BranchZiptextBox, BranchZipErrorlabel, "* Branch Zip is required.");
+            else if (!Regex.IsMatch(zip, @"^[A-Za-z0-9\s\-]{2,20}$"))
+                FlagInvalid(BranchZiptextBox, BranchZipErrorlabel, "* Invalid Branch Zip.");
+
+            string phone = BranchPhonetextBox.Text.Trim();
+            if (string.IsNullOrWhiteSpace(phone))
+                FlagInvalid(BranchPhonetextBox, BranchPhoneErrorlabel, "* Branch Phone is required.");
+            else if (!Regex.IsMatch(phone, @"^\+?[0-9\s\-]{7,15}$"))
+                FlagInvalid(BranchPhonetextBox, BranchPhoneErrorlabel, "* Invalid Branch Phone.");
+            else if (BranchController.IsPhoneExists(phone))
+                FlagInvalid(BranchPhonetextBox, BranchPhoneErrorlabel, "* Branch Phone already exists.");
+
+            string email = BranchEmailtextBox.Text.Trim();
+            if (string.IsNullOrWhiteSpace(email))
+                FlagInvalid(BranchEmailtextBox, BranchEmailErrorlabel, "* Branch Email is required.");
+            else if (!Regex.IsMatch(email, @"^[^@\s]+@[^@\s]+\.[^@\s]+$"))
+                FlagInvalid(BranchEmailtextBox, BranchEmailErrorlabel, "* Invalid Branch Email.");
+            else if (BranchController.IsEmailExists(email))
+                FlagInvalid(BranchEmailtextBox, BranchEmailErrorlabel, "* Branch Email already exists.");
+
+            string managerID = ManagerIDtextBox.Text.Trim();
+            if (!string.IsNullOrWhiteSpace(managerID) && BranchController.IsManagerIDExists(managerID))
+                FlagInvalid(ManagerIDtextBox, BranchManagerIDErrorlabel, "* Manager ID already assigned.");
+
+            string parentBranchID = ParentBranchIDtextBox.Text.Trim();
+            if (!string.IsNullOrWhiteSpace(parentBranchID))
             {
-                BranchTypeErrorlabel.Text = "* Branch Type is required.";
-                isValid = false;
-            }
-            if (string.IsNullOrWhiteSpace(BranchAddressrichTextBox.Text))
-            {
-                BranchAddressErrorlabel.Text = "* Branch Address is required.";
-                isValid = false;
-            }
-            else if (Controllers.BranchController.IsAddressExists(BranchAddressrichTextBox.Text.Trim()))
-            {
-                BranchAddressErrorlabel.Text = "* Branch Address already exists.";
-                isValid = false;
+                if (string.Equals(parentBranchID, branchID, StringComparison.OrdinalIgnoreCase))
+                    FlagInvalid(ParentBranchIDtextBox, ParentBranchIDErrorlabel, "* Parent Branch ID cannot match Branch ID.");
+                else if (!BranchController.IsBranchIDExists(parentBranchID))
+                    FlagInvalid(ParentBranchIDtextBox, ParentBranchIDErrorlabel, "* Parent Branch ID does not exist.");
             }
 
-            if (string.IsNullOrWhiteSpace(BranchZiptextBox.Text))
+            string currencyCode = CurrencyCodetextBox.Text.Trim();
+            if (!string.IsNullOrWhiteSpace(currencyCode) && !Regex.IsMatch(currencyCode, @"^[A-Za-z]{3}$"))
+                FlagInvalid(CurrencyCodetextBox, CurrencyCodeErrorlabel, "* Must be a 3-letter ISO code (e.g., USD, BDT).");
+
+            if (OpeningDatedateTimePicker.Checked &&
+                ClosingDatedateTimePicker.Checked &&
+                ClosingDatedateTimePicker.Value.Date < OpeningDatedateTimePicker.Value.Date)
             {
-                BranchZipErrorlabel.Text = "* Branch Zip is required.";
-                isValid = false;
+                FlagInvalid(ClosingDatedateTimePicker, ClosingDateErrorlabel, "* Closing Date cannot be before Opening Date.");
             }
 
-            if (string.IsNullOrWhiteSpace(BranchPhonetextBox.Text))
+            if (!isValid && firstInvalidControl != null)
             {
-                BranchPhoneErrorlabel.Text = "* Branch Phone is required.";
-                isValid = false;
-            }
-            else if (!System.Text.RegularExpressions.Regex.IsMatch(BranchPhonetextBox.Text.Trim(), @"^\+?[0-9\s\-]{7,15}$"))
-            {
-                BranchPhoneErrorlabel.Text = "* Invalid Branch Phone.";
-                isValid = false;
-            }
-            else if (Controllers.BranchController.IsPhoneExists(BranchPhonetextBox.Text.Trim()))
-            {
-                BranchPhoneErrorlabel.Text = "* Branch Phone already exists.";
-                isValid = false;
-            }
-
-            if (string.IsNullOrWhiteSpace(BranchEmailtextBox.Text))
-            {
-                BranchEmailErrorlabel.Text = "* Branch Email is required.";
-                isValid = false;
-            }
-            else if (!System.Text.RegularExpressions.Regex.IsMatch(BranchEmailtextBox.Text.Trim(), @"^[^@\s]+@[^@\s]+\.[^@\s]+$"))
-            {
-                BranchEmailErrorlabel.Text = "* Invalid Branch Email.";
-                isValid = false;
-            }
-            else if (Controllers.BranchController.IsEmailExists(BranchEmailtextBox.Text.Trim()))
-            {
-                BranchEmailErrorlabel.Text = "* Branch Email already exists.";
-                isValid = false;
-            }
-
-            if (!string.IsNullOrWhiteSpace(ManagerIDtextBox.Text) && Controllers.BranchController.IsManagerIDExists(ManagerIDtextBox.Text.Trim()))
-            {
-                BranchManagerIDErrorlabel.Text = "* Manager ID already assigned.";
-                isValid = false;
+                mainScrollPanel.ScrollControlIntoView(firstInvalidControl);
+                firstInvalidControl.Focus();
             }
 
             return isValid;
         }
 
-        // Clears all input fields and resets error labels
         private void ClearFields()
         {
             ClearErrorLabels();
+
+            // Identity & Classification
             GenerateAndSetBranchID();
+            BranchCodetextBox.Clear();
             BranchNametextBox.Clear();
             BranchTypecomboBox.SelectedIndex = -1;
+
+            // Location
             BranchAddressrichTextBox.Clear();
+            CitytextBox.Clear();
+            RegiontextBox.Clear();
+            CountrytextBox.Clear();
             BranchZiptextBox.Clear();
+
+            // Contact
             BranchPhonetextBox.Clear();
             BranchEmailtextBox.Clear();
+
+            // Status & Hierarchy
+            IsActivecheckBox.Checked = true;
             ManagerIDtextBox.Clear();
-            IsActivecheckBox.Checked = false;
-            BranchNametextBox.Focus();
+            ParentBranchIDtextBox.Clear();
+
+            // POS, Tax & Receipt
+            TaxRegistrationNumbertextBox.Clear();
+            DefaultVatPercentnumericUpDown.Value = 0m;
+            CurrencyCodetextBox.Clear();
+            ReceiptHeaderrichTextBox.Clear();
+            ReceiptFooterrichTextBox.Clear();
+
+            // Operations & Capacity
+            ResetDefaultScheduleValues();
+            TerminalCountnumericUpDown.Value = 0;
+            NotesrichTextBox.Clear();
+
+            BranchCodetextBox.Focus();
+        }
+
+        private void ResetDefaultScheduleValues()
+        {
+            SetPickerDefault(OpeningDatedateTimePicker, DateTime.Today);
+            SetPickerDefault(ClosingDatedateTimePicker, DateTime.Today);
+            SetPickerDefault(OpeningTimedateTimePicker, DateTime.Today.AddHours(9));
+            SetPickerDefault(ClosingTimedateTimePicker, DateTime.Today.AddHours(22));
+        }
+
+        private static void SetPickerDefault(DateTimePicker picker, DateTime value)
+        {
+            picker.Checked = true;
+            picker.Value = value;
+            picker.Checked = false;
+        }
+
+        private static void SetFieldError(Label errorLabel, string message)
+        {
+            errorLabel.Text = message;
+            errorLabel.Visible = !string.IsNullOrEmpty(message);
         }
 
         private void ClearErrorLabels()
         {
-            BranchIDErrorlabel.Text = string.Empty;
-            BranchNameErrorlabel.Text = string.Empty;
-            BranchTypeErrorlabel.Text = string.Empty;
-            BranchAddressErrorlabel.Text = string.Empty;
-            BranchZipErrorlabel.Text = string.Empty;
-            BranchPhoneErrorlabel.Text = string.Empty;
-            BranchEmailErrorlabel.Text = string.Empty;
-            BranchManagerIDErrorlabel.Text = string.Empty;
+            SetFieldError(BranchIDErrorlabel, string.Empty);
+            SetFieldError(BranchCodeErrorlabel, string.Empty);
+            SetFieldError(BranchNameErrorlabel, string.Empty);
+            SetFieldError(BranchTypeErrorlabel, string.Empty);
+            SetFieldError(BranchAddressErrorlabel, string.Empty);
+            SetFieldError(BranchZipErrorlabel, string.Empty);
+            SetFieldError(BranchPhoneErrorlabel, string.Empty);
+            SetFieldError(BranchEmailErrorlabel, string.Empty);
+            SetFieldError(BranchManagerIDErrorlabel, string.Empty);
+            SetFieldError(ParentBranchIDErrorlabel, string.Empty);
+            SetFieldError(CurrencyCodeErrorlabel, string.Empty);
+            SetFieldError(ClosingDateErrorlabel, string.Empty);
         }
 
         private void GenerateAndSetBranchID()
         {
-            BranchIDtextBox.Text = SuperMart_Pro.IDGenarator.BranchIDGenarator.GenerateBranchID();
+            BranchIDtextBox.Text = BranchIDGenarator.GenerateBranchID();
         }
-
     }
 }

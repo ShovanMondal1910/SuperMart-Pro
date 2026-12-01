@@ -9,6 +9,18 @@ namespace SuperMart_Pro.View.Admin
         public AddAdminGUI()
         {
             InitializeComponent();
+            Load += (_, _) => AdjustDesktopMargins();
+            Resize += (_, _) => AdjustDesktopMargins();
+        }
+
+        private void AdjustDesktopMargins()
+        {
+            int width = mainScrollPanel.ClientSize.Width;
+            if (width <= 0) return;
+
+            // Fill desktop PC and laptop screens edge-to-edge; center comfortably only on very wide ultrawide displays
+            int sidePadding = width > 2048 ? Math.Max(32, (width - 1920) / 2) : 28;
+            mainScrollPanel.Padding = new Padding(sidePadding, 20, sidePadding, 16);
         }
 
         private void BrowsePhotobutton_Click(object sender, EventArgs e)
