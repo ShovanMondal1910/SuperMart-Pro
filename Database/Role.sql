@@ -70,34 +70,6 @@ BEGIN
 
         ALTER TABLE "UserRoles" ALTER COLUMN "RoleID" DROP IDENTITY IF EXISTS;
         ALTER TABLE "UserRoles" ALTER COLUMN "RoleID" TYPE VARCHAR(50) USING "RoleID"::TEXT;
-
-        -- Map legacy numeric IDs 1/2/3 to R-001/R-002/R-003 when no collision exists
-        UPDATE "UserRoles"
-        SET "RoleID" = CASE "RoleID"
-            WHEN '1' THEN 'R-001'
-            WHEN '2' THEN 'R-002'
-            WHEN '3' THEN 'R-003'
-            ELSE "RoleID"
-        END
-        WHERE "RoleID" IN ('1', '2', '3')
-          AND NOT EXISTS (
-              SELECT 1 FROM "UserRoles" ur2
-              WHERE ur2."RoleID" IN ('R-001', 'R-002', 'R-003')
-          );
-
-        IF EXISTS (
-            SELECT 1 FROM information_schema.tables
-            WHERE table_schema = current_schema() AND table_name = 'SubRoles'
-        ) THEN
-            UPDATE "SubRoles"
-            SET "RoleID" = CASE "RoleID"
-                WHEN '1' THEN 'R-001'
-                WHEN '2' THEN 'R-002'
-                WHEN '3' THEN 'R-003'
-                ELSE "RoleID"
-            END
-            WHERE "RoleID" IN ('1', '2', '3');
-        END IF;
     END IF;
 END $$;
 

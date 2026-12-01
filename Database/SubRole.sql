@@ -103,14 +103,6 @@ BEGIN
     ) THEN
         ALTER TABLE "SubRoles" DROP CONSTRAINT IF EXISTS "FK_SubRoles_RoleID";
         ALTER TABLE "SubRoles" ALTER COLUMN "RoleID" TYPE VARCHAR(50) USING "RoleID"::TEXT;
-        UPDATE "SubRoles"
-        SET "RoleID" = CASE "RoleID"
-            WHEN '1' THEN 'R-001'
-            WHEN '2' THEN 'R-002'
-            WHEN '3' THEN 'R-003'
-            ELSE "RoleID"
-        END
-        WHERE "RoleID" IN ('1', '2', '3');
     END IF;
 END $$;
 
