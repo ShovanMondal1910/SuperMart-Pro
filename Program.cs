@@ -1,5 +1,7 @@
+using SuperMart_Pro.View.Admin;
 using SuperMart_Pro.View.Branch;
 using SuperMart_Pro.View.Role;
+
 namespace SuperMart_Pro
 {
     internal static class Program
@@ -14,7 +16,8 @@ namespace SuperMart_Pro
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
             //Application.Run(new AddRoleGUI());
-            Application.Run(new RoleManagementGUI());
+            //Application.Run(new RoleManagementGUI());
+            Application.Run(new AddAdminGUI());
         }
     }
 }

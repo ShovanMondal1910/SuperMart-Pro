@@ -65,25 +65,25 @@ namespace SuperMart_Pro.Models
             DateTime createdAt = default,
             DateTime updatedAt = default)
         {
-            _userID = userID;
-            _fullName = fullName;
+            _userID = userID ?? string.Empty;
+            _fullName = fullName ?? string.Empty;
             _dateOfBirth = dateOfBirth;
-            _gender = gender;
+            _gender = gender ?? string.Empty;
             _photo = photo ?? Array.Empty<byte>();
-            _phoneNumber = phoneNumber;
-            _email = email;
-            _address = address;
-            _username = username;
-            _passwordHash = passwordHash;
+            _phoneNumber = phoneNumber ?? string.Empty;
+            _email = email ?? string.Empty;
+            _address = address ?? string.Empty;
+            _username = username ?? string.Empty;
+            _passwordHash = passwordHash ?? string.Empty;
             _roleID = roleID ?? string.Empty;
-            _roleName = roleName;
-            _subRole = subRole;
+            _roleName = roleName ?? string.Empty;
+            _subRole = subRole ?? string.Empty;
             _isActive = isActive;
-            _branchID = branchID;
-            _securityQuestion1 = securityQuestion1;
-            _securityAnswer1 = securityAnswer1;
-            _securityQuestion2 = securityQuestion2;
-            _securityAnswer2 = securityAnswer2;
+            _branchID = branchID ?? string.Empty;
+            _securityQuestion1 = securityQuestion1 ?? string.Empty;
+            _securityAnswer1 = securityAnswer1 ?? string.Empty;
+            _securityQuestion2 = securityQuestion2 ?? string.Empty;
+            _securityAnswer2 = securityAnswer2 ?? string.Empty;
             _lastLogin = lastLogin;
             _lastLogout = lastLogout;
             _createdAt = createdAt;
@@ -93,13 +93,13 @@ namespace SuperMart_Pro.Models
         public string UserID
         {
             get => _userID;
-            set => _userID = value;
+            set => _userID = value ?? string.Empty;
         }
 
         public string FullName
         {
             get => _fullName;
-            set => _fullName = value;
+            set => _fullName = value ?? string.Empty;
         }
 
         public DateTime DateOfBirth
@@ -112,53 +112,56 @@ namespace SuperMart_Pro.Models
         {
             get
             {
+                if (_dateOfBirth == default)
+                    return 0;
+
                 var today = DateTime.Today;
                 int age = today.Year - _dateOfBirth.Year;
                 if (_dateOfBirth.Date > today.AddYears(-age)) age--;
-                return age;
+                return Math.Max(0, age);
             }
         }
 
         public string Gender
         {
             get => _gender;
-            set => _gender = value;
+            set => _gender = value ?? string.Empty;
         }
 
         public byte[] Photo
         {
             get => _photo;
-            set => _photo = value;
+            set => _photo = value ?? Array.Empty<byte>();
         }
 
         public string PhoneNumber
         {
             get => _phoneNumber;
-            set => _phoneNumber = value;
+            set => _phoneNumber = value ?? string.Empty;
         }
 
         public string Email
         {
             get => _email;
-            set => _email = value;
+            set => _email = value ?? string.Empty;
         }
 
         public string Address
         {
             get => _address;
-            set => _address = value;
+            set => _address = value ?? string.Empty;
         }
 
         public string Username
         {
             get => _username;
-            set => _username = value;
+            set => _username = value ?? string.Empty;
         }
 
         public string PasswordHash
         {
             get => _passwordHash;
-            set => _passwordHash = value;
+            set => _passwordHash = value ?? string.Empty;
         }
 
         /// <summary>Foreign key referencing "UserRoles"."RoleID" in PostgreSQL.</summary>
@@ -172,14 +175,14 @@ namespace SuperMart_Pro.Models
         public string RoleName
         {
             get => _roleName;
-            set => _roleName = value;
+            set => _roleName = value ?? string.Empty;
         }
 
         /// <summary>Foreign key referencing "SubRoles"."SubRoleID" in PostgreSQL.</summary>
         public string SubRole
         {
             get => _subRole;
-            set => _subRole = value;
+            set => _subRole = value ?? string.Empty;
         }
 
         public bool IsActive
@@ -191,31 +194,31 @@ namespace SuperMart_Pro.Models
         public string BranchID
         {
             get => _branchID;
-            set => _branchID = value;
+            set => _branchID = value ?? string.Empty;
         }
 
         public string SecurityQuestion1
         {
             get => _securityQuestion1;
-            set => _securityQuestion1 = value;
+            set => _securityQuestion1 = value ?? string.Empty;
         }
 
         public string SecurityAnswer1
         {
             get => _securityAnswer1;
-            set => _securityAnswer1 = value;
+            set => _securityAnswer1 = value ?? string.Empty;
         }
 
         public string SecurityQuestion2
         {
             get => _securityQuestion2;
-            set => _securityQuestion2 = value;
+            set => _securityQuestion2 = value ?? string.Empty;
         }
 
         public string SecurityAnswer2
         {
             get => _securityAnswer2;
-            set => _securityAnswer2 = value;
+            set => _securityAnswer2 = value ?? string.Empty;
         }
 
         public DateTime? LastLogin
