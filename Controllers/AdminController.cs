@@ -491,6 +491,14 @@ namespace SuperMart_Pro.Controllers
                 conn.Open();
                 using var tx = conn.BeginTransaction();
 
+                if ((!admin.IsActive || !admin.IsSuperAdmin || admin.IsLockedOut) &&
+                    WouldRemoveLastActiveSuperAdmin(conn, tx, normalizedAdminID))
+                {
+                    tx.Rollback();
+                    errorMessage = "Cannot deactivate, lock out, or remove SuperAdmin status from the last active SuperAdmin.";
+                    return false;
+                }
+
                 UserController.UpdateUser(admin, conn, tx, updatePassword);
 
                 const string query = @"
@@ -514,6 +522,9 @@ namespace SuperMart_Pro.Controllers
                         ""PinHash""                        = COALESCE(@PinHash, ""PinHash""),
                         ""MustChangePassword""             = @MustChangePassword,
                         ""PasswordExpiresAt""              = @PasswordExpiresAt,
+                        ""FailedLoginAttempts""            = @FailedLoginAttempts,
+                        ""IsLockedOut""                    = @IsLockedOut,
+                        ""LockoutEndAt""                   = @LockoutEndAt,
                         ""AllowedIPRange""                 = @AllowedIPRange,
                         ""ShiftStartTime""                 = @ShiftStartTime,
                         ""ShiftEndTime""                   = @ShiftEndTime,
@@ -578,6 +589,13 @@ namespace SuperMart_Pro.Controllers
                     return false;
                 }
 
+                if (WouldRemoveLastActiveSuperAdmin(conn, tx, adminID.Trim()))
+                {
+                    tx.Rollback();
+                    errorMessage = "Cannot delete the last active SuperAdmin.";
+                    return false;
+                }
+
                 const string delUserQuery = @"DELETE FROM ""Users"" WHERE LOWER(""UserID"") = LOWER(@UserID);";
                 using var delCmd = new NpgsqlCommand(delUserQuery, conn, tx);
                 delCmd.Parameters.AddWithValue("@UserID", userID);
@@ -595,6 +613,43 @@ namespace SuperMart_Pro.Controllers
             {
                 errorMessage = ex.Message;
                 return false;
+            }
+        }
+
+        private static bool WouldRemoveLastActiveSuperAdmin(NpgsqlConnection conn, NpgsqlTransaction tx, string targetAdminID)
+        {
+            const string targetQuery = @"
+                SELECT COALESCE(u.""IsActive"", FALSE) AND COALESCE(a.""IsSuperAdmin"", FALSE) AND NOT COALESCE(a.""IsLockedOut"", FALSE)
+                FROM ""Admins"" a
+                INNER JOIN ""Users"" u ON LOWER(u.""UserID"") = LOWER(a.""UserID"")
+                WHERE LOWER(a.""AdminID"") = LOWER(@AdminID)
+                LIMIT 1;";
+
+            bool isCurrentlyActiveSuperAdmin;
+            using (var cmd = new NpgsqlCommand(targetQuery, conn, tx))
+            {
+                cmd.Parameters.AddWithValue("@AdminID", targetAdminID);
+                object? result = cmd.ExecuteScalar();
+                isCurrentlyActiveSuperAdmin = result != null && result != DBNull.Value && Convert.ToBoolean(result);
+            }
+
+            if (!isCurrentlyActiveSuperAdmin)
+                return false;
+
+            const string otherCountQuery = @"
+                SELECT COUNT(*)
+                FROM ""Admins"" a
+                INNER JOIN ""Users"" u ON LOWER(u.""UserID"") = LOWER(a.""UserID"")
+                WHERE u.""IsActive"" = TRUE
+                  AND a.""IsSuperAdmin"" = TRUE
+                  AND a.""IsLockedOut"" = FALSE
+                  AND LOWER(a.""AdminID"") <> LOWER(@AdminID);";
+
+            using (var countCmd = new NpgsqlCommand(otherCountQuery, conn, tx))
+            {
+                countCmd.Parameters.AddWithValue("@AdminID", targetAdminID);
+                long otherActiveSuperAdmins = Convert.ToInt64(countCmd.ExecuteScalar());
+                return otherActiveSuperAdmins == 0;
             }
         }
 

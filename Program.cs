@@ -17,7 +17,8 @@ namespace SuperMart_Pro
             ApplicationConfiguration.Initialize();
             //Application.Run(new AddRoleGUI());
             //Application.Run(new RoleManagementGUI());
-            Application.Run(new AddAdminGUI());
+            //Application.Run(new AddAdminGUI());
+            Application.Run(new AdminManagerGUI());
         }
     }
 }
