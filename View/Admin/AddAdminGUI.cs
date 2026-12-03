@@ -13,7 +13,23 @@ namespace SuperMart_Pro.View.Admin
 {
     public partial class AddAdminGUI : Form
     {
+        private static readonly string[] SecurityQuestions =
+        {
+            "What was the name of your first school?",
+            "What is your mother's maiden name?",
+            "What was the name of your first pet?",
+            "In what city were you born?",
+            "What was your childhood nickname?",
+            "What was the make of your first car?",
+            "What is your favorite food?",
+            "What is the name of the street you grew up on?"
+        };
+
         private bool _isBindingLookups;
+        private bool _isUpdatingSecurityQuestions;
+        private bool _isResettingForm;
+        private readonly System.Windows.Forms.Timer _userIdCheckTimer;
+        private readonly System.Windows.Forms.Timer _usernameCheckTimer;
 
         private sealed class RoleComboItem
         {
@@ -43,9 +59,28 @@ namespace SuperMart_Pro.View.Admin
         {
             InitializeComponent();
             AttachMouseWheelGuards();
+
+            _userIdCheckTimer = new System.Windows.Forms.Timer { Interval = 250 };
+            _userIdCheckTimer.Tick += UserIdCheckTimer_Tick;
+
+            _usernameCheckTimer = new System.Windows.Forms.Timer { Interval = 250 };
+            _usernameCheckTimer.Tick += UsernameCheckTimer_Tick;
+
             RolecomboBox.SelectedIndexChanged += RolecomboBox_SelectedIndexChanged;
+            UserIDtextBox.TextChanged += UserIDtextBox_TextChanged;
+            UsernametextBox.TextChanged += UsernametextBox_TextChanged;
+            PasswordtextBox.TextChanged += PasswordFields_TextChanged;
+            ConfirmPasswordtextBox.TextChanged += PasswordFields_TextChanged;
+            SecurityQuestion1comboBox.SelectedIndexChanged += SecurityQuestion1comboBox_SelectedIndexChanged;
+            SecurityQuestion2comboBox.SelectedIndexChanged += SecurityQuestion2comboBox_SelectedIndexChanged;
+
             Load += AddAdminGUI_Load;
             Resize += (_, _) => AdjustDesktopMargins();
+            FormClosed += (_, _) =>
+            {
+                _userIdCheckTimer.Dispose();
+                _usernameCheckTimer.Dispose();
+            };
         }
 
         private void AttachMouseWheelGuards()
@@ -219,6 +254,181 @@ namespace SuperMart_Pro.View.Admin
         private void GenerateAndSetUserID()
         {
             UserIDtextBox.Text = UserIDGenarator.GenerateUserID();
+        }
+
+        private void UserIDtextBox_TextChanged(object? sender, EventArgs e)
+        {
+            if (_isResettingForm)
+                return;
+
+            _userIdCheckTimer.Stop();
+            string userID = UserIDtextBox.Text.Trim();
+            if (string.IsNullOrEmpty(userID))
+            {
+                SetFieldError(UserIDErrorlabel, string.Empty);
+                return;
+            }
+
+            if (!UserController.IsValidID(userID))
+            {
+                SetFieldError(UserIDErrorlabel, "* User ID must be 2-50 alphanumeric, '-', or '_' characters.");
+                return;
+            }
+
+            _userIdCheckTimer.Start();
+        }
+
+        private void UserIdCheckTimer_Tick(object? sender, EventArgs e)
+        {
+            _userIdCheckTimer.Stop();
+            string userID = UserIDtextBox.Text.Trim().ToUpperInvariant();
+            if (string.IsNullOrEmpty(userID) || !UserController.IsValidID(userID))
+                return;
+
+            if (UserController.IsUserIDExists(userID))
+                SetFieldError(UserIDErrorlabel, "* User ID already exists.");
+            else
+                SetFieldSuccess(UserIDErrorlabel, "\u2713 User ID is available.");
+        }
+
+        private void UsernametextBox_TextChanged(object? sender, EventArgs e)
+        {
+            if (_isResettingForm)
+                return;
+
+            _usernameCheckTimer.Stop();
+            string username = UsernametextBox.Text.Trim();
+            if (string.IsNullOrEmpty(username))
+            {
+                SetFieldError(UsernameErrorlabel, string.Empty);
+                return;
+            }
+
+            if (!UserController.IsValidUsername(username))
+            {
+                SetFieldError(UsernameErrorlabel, "* Username must be 4-50 characters (letters, digits, '.', '_', or '-').");
+                return;
+            }
+
+            _usernameCheckTimer.Start();
+        }
+
+        private void UsernameCheckTimer_Tick(object? sender, EventArgs e)
+        {
+            _usernameCheckTimer.Stop();
+            string username = UsernametextBox.Text.Trim();
+            if (string.IsNullOrEmpty(username) || !UserController.IsValidUsername(username))
+                return;
+
+            if (UserController.IsUsernameExists(username))
+                SetFieldError(UsernameErrorlabel, "* Username is already taken.");
+            else
+                SetFieldSuccess(UsernameErrorlabel, "\u2713 Username is available.");
+        }
+
+        private void PasswordFields_TextChanged(object? sender, EventArgs e)
+        {
+            if (_isResettingForm)
+                return;
+
+            UpdatePasswordLiveFeedback();
+        }
+
+        private void UpdatePasswordLiveFeedback()
+        {
+            string password = PasswordtextBox.Text;
+            string confirmPassword = ConfirmPasswordtextBox.Text;
+            string username = UsernametextBox.Text.Trim();
+
+            if (string.IsNullOrEmpty(password))
+                SetFieldError(PasswordErrorlabel, string.Empty);
+            else if (!UserController.IsStrongPassword(password))
+                SetFieldError(PasswordErrorlabel, "* Password must be 8-100 chars with uppercase, lowercase, and digit.");
+            else if (!string.IsNullOrWhiteSpace(username) && string.Equals(password, username, StringComparison.OrdinalIgnoreCase))
+                SetFieldError(PasswordErrorlabel, "* Password cannot be the same as Username.");
+            else
+                SetFieldSuccess(PasswordErrorlabel, "\u2713 Strong password.");
+
+            if (string.IsNullOrEmpty(confirmPassword))
+                SetFieldError(ConfirmPasswordErrorlabel, string.Empty);
+            else if (string.Equals(password, confirmPassword, StringComparison.Ordinal))
+                SetFieldSuccess(ConfirmPasswordErrorlabel, "\u2713 Passwords match.");
+            else
+                SetFieldError(ConfirmPasswordErrorlabel, "* Passwords do not match.");
+        }
+
+        private void SecurityQuestion1comboBox_SelectedIndexChanged(object? sender, EventArgs e)
+        {
+            if (_isUpdatingSecurityQuestions || _isResettingForm)
+                return;
+
+            SyncSecurityQuestionOptions(SecurityQuestion1comboBox, SecurityQuestion2comboBox);
+            SetFieldError(SecurityQuestion1Errorlabel, string.Empty);
+        }
+
+        private void SecurityQuestion2comboBox_SelectedIndexChanged(object? sender, EventArgs e)
+        {
+            if (_isUpdatingSecurityQuestions || _isResettingForm)
+                return;
+
+            SyncSecurityQuestionOptions(SecurityQuestion2comboBox, SecurityQuestion1comboBox);
+            SetFieldError(SecurityQuestion2Errorlabel, string.Empty);
+        }
+
+        private void SyncSecurityQuestionOptions(ComboBox changedCombo, ComboBox otherCombo)
+        {
+            _isUpdatingSecurityQuestions = true;
+            try
+            {
+                string? selectedInChanged = changedCombo.SelectedItem?.ToString();
+                string? selectedInOther = otherCombo.SelectedItem?.ToString();
+
+                otherCombo.Items.Clear();
+                foreach (string question in SecurityQuestions)
+                {
+                    if (!string.IsNullOrWhiteSpace(selectedInChanged) &&
+                        string.Equals(question, selectedInChanged, StringComparison.OrdinalIgnoreCase))
+                    {
+                        continue;
+                    }
+                    otherCombo.Items.Add(question);
+                }
+
+                if (!string.IsNullOrWhiteSpace(selectedInOther) &&
+                    !string.Equals(selectedInOther, selectedInChanged, StringComparison.OrdinalIgnoreCase))
+                {
+                    otherCombo.SelectedItem = selectedInOther;
+                }
+                else
+                {
+                    otherCombo.SelectedIndex = -1;
+                }
+            }
+            finally
+            {
+                _isUpdatingSecurityQuestions = false;
+            }
+        }
+
+        private void ResetSecurityQuestionDropdowns()
+        {
+            _isUpdatingSecurityQuestions = true;
+            try
+            {
+                SecurityQuestion1comboBox.Items.Clear();
+                SecurityQuestion2comboBox.Items.Clear();
+                foreach (string question in SecurityQuestions)
+                {
+                    SecurityQuestion1comboBox.Items.Add(question);
+                    SecurityQuestion2comboBox.Items.Add(question);
+                }
+                SecurityQuestion1comboBox.SelectedIndex = -1;
+                SecurityQuestion2comboBox.SelectedIndex = -1;
+            }
+            finally
+            {
+                _isUpdatingSecurityQuestions = false;
+            }
         }
 
         private void BrowsePhotobutton_Click(object? sender, EventArgs e)
@@ -434,6 +644,8 @@ namespace SuperMart_Pro.View.Admin
                 FlagInvalid(UserIDtextBox, UserIDErrorlabel, "* User ID must be 2-50 alphanumeric, '-', or '_' characters.");
             else if (UserController.IsUserIDExists(userID))
                 FlagInvalid(UserIDtextBox, UserIDErrorlabel, "* User ID already exists.");
+            else
+                SetFieldSuccess(UserIDErrorlabel, "\u2713 User ID is available.");
 
             string fullName = FullNametextBox.Text.Trim();
             if (string.IsNullOrWhiteSpace(fullName))
@@ -508,6 +720,8 @@ namespace SuperMart_Pro.View.Admin
                 FlagInvalid(UsernametextBox, UsernameErrorlabel, "* Username must be 4-50 characters (letters, digits, '.', '_', '-').");
             else if (UserController.IsUsernameExists(username))
                 FlagInvalid(UsernametextBox, UsernameErrorlabel, "* Username already exists.");
+            else
+                SetFieldSuccess(UsernameErrorlabel, "\u2713 Username is available.");
 
             string password = PasswordtextBox.Text;
             if (string.IsNullOrEmpty(password))
@@ -516,12 +730,16 @@ namespace SuperMart_Pro.View.Admin
                 FlagInvalid(PasswordtextBox, PasswordErrorlabel, "* Password must be 8-100 chars with uppercase, lowercase, and digit.");
             else if (!string.IsNullOrWhiteSpace(username) && string.Equals(password, username, StringComparison.OrdinalIgnoreCase))
                 FlagInvalid(PasswordtextBox, PasswordErrorlabel, "* Password cannot be the same as Username.");
+            else
+                SetFieldSuccess(PasswordErrorlabel, "\u2713 Strong password.");
 
             string confirmPassword = ConfirmPasswordtextBox.Text;
             if (string.IsNullOrEmpty(confirmPassword))
                 FlagInvalid(ConfirmPasswordtextBox, ConfirmPasswordErrorlabel, "* Confirm Password is required.");
             else if (!string.Equals(password, confirmPassword, StringComparison.Ordinal))
                 FlagInvalid(ConfirmPasswordtextBox, ConfirmPasswordErrorlabel, "* Passwords do not match.");
+            else
+                SetFieldSuccess(ConfirmPasswordErrorlabel, "\u2713 Passwords match.");
 
             string? securityQuestion1 = SecurityQuestion1comboBox.SelectedItem?.ToString();
             if (string.IsNullOrWhiteSpace(securityQuestion1))
@@ -611,84 +829,93 @@ namespace SuperMart_Pro.View.Admin
 
         private void ResetDefaults()
         {
-            ClearErrorLabels();
+            _isResettingForm = true;
+            _userIdCheckTimer.Stop();
+            _usernameCheckTimer.Stop();
+            try
+            {
+                ClearErrorLabels();
 
-            // Identity & Personal Info
-            GenerateAndSetAdminID();
-            GenerateAndSetUserID();
-            FullNametextBox.Clear();
-            DateOfBirthdateTimePicker.Value = DateTime.Today.AddYears(-25);
-            GendercomboBox.SelectedIndex = -1;
-            ClearPhotobutton_Click(this, EventArgs.Empty);
+                // Identity & Personal Info
+                GenerateAndSetAdminID();
+                GenerateAndSetUserID();
+                FullNametextBox.Clear();
+                DateOfBirthdateTimePicker.Value = DateTime.Today.AddYears(-25);
+                GendercomboBox.SelectedIndex = -1;
+                ClearPhotobutton_Click(this, EventArgs.Empty);
 
-            // Contact & Address
-            PhoneNumbertextBox.Clear();
-            EmailtextBox.Clear();
-            AddressrichTextBox.Clear();
+                // Contact & Address
+                PhoneNumbertextBox.Clear();
+                EmailtextBox.Clear();
+                AddressrichTextBox.Clear();
 
-            // HR & Emergency Details
-            DesignationcomboBox.SelectedIndex = -1;
-            DepartmentcomboBox.SelectedIndex = -1;
-            NationalIDtextBox.Clear();
-            EmergencyContactNametextBox.Clear();
-            EmergencyContactPhonetextBox.Clear();
-            SetPickerDefault(JoiningDatedateTimePicker, DateTime.Today);
-            SetPickerDefault(TerminationDatedateTimePicker, DateTime.Today);
+                // HR & Emergency Details
+                DesignationcomboBox.SelectedIndex = -1;
+                DepartmentcomboBox.SelectedIndex = -1;
+                NationalIDtextBox.Clear();
+                EmergencyContactNametextBox.Clear();
+                EmergencyContactPhonetextBox.Clear();
+                SetPickerDefault(JoiningDatedateTimePicker, DateTime.Today);
+                SetPickerDefault(TerminationDatedateTimePicker, DateTime.Today);
 
-            // Account & Recovery
-            UsernametextBox.Clear();
-            PasswordtextBox.Clear();
-            ConfirmPasswordtextBox.Clear();
-            SecurityQuestion1comboBox.SelectedIndex = -1;
-            SecurityAnswer1textBox.Clear();
-            SecurityQuestion2comboBox.SelectedIndex = -1;
-            SecurityAnswer2textBox.Clear();
+                // Account & Recovery
+                UsernametextBox.Clear();
+                PasswordtextBox.Clear();
+                ConfirmPasswordtextBox.Clear();
+                ResetSecurityQuestionDropdowns();
+                SecurityAnswer1textBox.Clear();
+                SecurityAnswer2textBox.Clear();
 
-            // Role, Sub-Role & Branch Scope
-            int adminIndex = RolecomboBox.Items.OfType<RoleComboItem>()
-                .ToList()
-                .FindIndex(r => string.Equals(r.RoleName, "Admin", StringComparison.OrdinalIgnoreCase));
-            if (adminIndex >= 0)
-                RolecomboBox.SelectedIndex = adminIndex;
-            else
-                RolecomboBox.SelectedIndex = RolecomboBox.Items.Count > 0 ? 0 : -1;
+                // Role, Sub-Role & Branch Scope
+                int adminIndex = RolecomboBox.Items.OfType<RoleComboItem>()
+                    .ToList()
+                    .FindIndex(r => string.Equals(r.RoleName, "Admin", StringComparison.OrdinalIgnoreCase));
+                if (adminIndex >= 0)
+                    RolecomboBox.SelectedIndex = adminIndex;
+                else
+                    RolecomboBox.SelectedIndex = RolecomboBox.Items.Count > 0 ? 0 : -1;
 
-            SubRolecomboBox.SelectedIndex = -1;
-            BranchcomboBox.SelectedIndex = -1;
-            IsActivecheckBox.Checked = true;
-            IsSuperAdmincheckBox.Checked = false;
-            CanAccessAllBranchescheckBox.Checked = false;
-            for (int i = 0; i < AssignedBranchescheckedListBox.Items.Count; i++)
-                AssignedBranchescheckedListBox.SetItemChecked(i, false);
-            AssignedBranchescheckedListBox.Enabled = true;
+                SubRolecomboBox.SelectedIndex = -1;
+                BranchcomboBox.SelectedIndex = -1;
+                IsActivecheckBox.Checked = true;
+                IsSuperAdmincheckBox.Checked = false;
+                CanAccessAllBranchescheckBox.Checked = false;
+                for (int i = 0; i < AssignedBranchescheckedListBox.Items.Count; i++)
+                    AssignedBranchescheckedListBox.SetItemChecked(i, false);
+                AssignedBranchescheckedListBox.Enabled = true;
 
-            // Financial & Operational Limits
-            MaxDiscountPercentnumericUpDown.Value = 0m;
-            MaxRefundApprovalAmountnumericUpDown.Value = 0m;
-            MaxPurchaseApprovalAmountnumericUpDown.Value = 0m;
-            MaxExpenseApprovalAmountnumericUpDown.Value = 0m;
-            RequiresDualApprovalAboveLimitcheckBox.Checked = true;
+                // Financial & Operational Limits
+                MaxDiscountPercentnumericUpDown.Value = 0m;
+                MaxRefundApprovalAmountnumericUpDown.Value = 0m;
+                MaxPurchaseApprovalAmountnumericUpDown.Value = 0m;
+                MaxExpenseApprovalAmountnumericUpDown.Value = 0m;
+                RequiresDualApprovalAboveLimitcheckBox.Checked = true;
 
-            // Security, Override & Shift
-            TwoFactorEnabledcheckBox.Checked = false;
-            TwoFactorMethodcomboBox.SelectedItem = "None";
-            TwoFactorMethodcomboBox.Enabled = false;
-            PinPasswordtextBox.Clear();
-            MustChangePasswordcheckBox.Checked = false;
-            SetPickerDefault(PasswordExpiresAtdateTimePicker, DateTime.Today.AddMonths(3));
-            AllowedIPRangetextBox.Clear();
-            SetPickerDefault(ShiftStartTimedateTimePicker, DateTime.Today.AddHours(9));
-            SetPickerDefault(ShiftEndTimedateTimePicker, DateTime.Today.AddHours(18));
+                // Security, Override & Shift
+                TwoFactorEnabledcheckBox.Checked = false;
+                TwoFactorMethodcomboBox.SelectedItem = "None";
+                TwoFactorMethodcomboBox.Enabled = false;
+                PinPasswordtextBox.Clear();
+                MustChangePasswordcheckBox.Checked = false;
+                SetPickerDefault(PasswordExpiresAtdateTimePicker, DateTime.Today.AddMonths(3));
+                AllowedIPRangetextBox.Clear();
+                SetPickerDefault(ShiftStartTimedateTimePicker, DateTime.Today.AddHours(9));
+                SetPickerDefault(ShiftEndTimedateTimePicker, DateTime.Today.AddHours(18));
 
-            // Governance Permissions
-            CanManageSystemSettingscheckBox.Checked = false;
-            CanViewAuditLogscheckBox.Checked = false;
-            CanManageBackupscheckBox.Checked = false;
-            CanManageTaxAndPromotionscheckBox.Checked = false;
-            CanOverridePricescheckBox.Checked = false;
+                // Governance Permissions
+                CanManageSystemSettingscheckBox.Checked = false;
+                CanViewAuditLogscheckBox.Checked = false;
+                CanManageBackupscheckBox.Checked = false;
+                CanManageTaxAndPromotionscheckBox.Checked = false;
+                CanOverridePricescheckBox.Checked = false;
 
-            // Notes
-            NotesrichTextBox.Clear();
+                // Notes
+                NotesrichTextBox.Clear();
+            }
+            finally
+            {
+                _isResettingForm = false;
+            }
         }
 
         private static void SetPickerDefault(DateTimePicker picker, DateTime value)
@@ -700,8 +927,16 @@ namespace SuperMart_Pro.View.Admin
 
         private static void SetFieldError(Label errorLabel, string message)
         {
+            errorLabel.ForeColor = Color.Firebrick;
             errorLabel.Text = message;
             errorLabel.Visible = !string.IsNullOrEmpty(message);
+        }
+
+        private static void SetFieldSuccess(Label statusLabel, string message)
+        {
+            statusLabel.ForeColor = Color.ForestGreen;
+            statusLabel.Text = message;
+            statusLabel.Visible = !string.IsNullOrEmpty(message);
         }
 
         private void ClearErrorLabels()
