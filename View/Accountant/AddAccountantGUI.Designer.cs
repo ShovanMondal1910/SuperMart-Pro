@@ -1,4 +1,4 @@
-namespace SuperMart_Pro.View.Accountant
+﻿namespace SuperMart_Pro.View.Accountant
 {
     partial class AddAccountantGUI
     {
@@ -232,13 +232,13 @@ namespace SuperMart_Pro.View.Accountant
             headerPanel.TabIndex = 0;
 
             titleLabel.AutoSize = true;
-            titleLabel.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Bold);
+            titleLabel.Font = new System.Drawing.Font("Times New Roman", 16F, System.Drawing.FontStyle.Bold);
             titleLabel.ForeColor = System.Drawing.Color.White;
             titleLabel.Location = new System.Drawing.Point(24, 10);
             titleLabel.Text = "Add Finance && Accounting Staff";
 
             subtitleLabel.AutoSize = true;
-            subtitleLabel.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            subtitleLabel.Font = new System.Drawing.Font("Times New Roman", 9.5F);
             subtitleLabel.ForeColor = System.Drawing.Color.FromArgb(204, 219, 238);
             subtitleLabel.Location = new System.Drawing.Point(26, 42);
             subtitleLabel.Text = "Register an Accountant with ledger permissions, cost-center scope, and separation-of-duties authority limits.";
@@ -258,7 +258,7 @@ namespace SuperMart_Pro.View.Accountant
             Savebutton.BackColor = System.Drawing.Color.FromArgb(25, 135, 84);
             Savebutton.FlatAppearance.BorderSize = 0;
             Savebutton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            Savebutton.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            Savebutton.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Bold);
             Savebutton.ForeColor = System.Drawing.Color.White;
             Savebutton.Location = new System.Drawing.Point(28, 12);
             Savebutton.Size = new System.Drawing.Size(180, 38);
@@ -269,7 +269,7 @@ namespace SuperMart_Pro.View.Accountant
             Clearbutton.BackColor = System.Drawing.Color.FromArgb(108, 117, 125);
             Clearbutton.FlatAppearance.BorderSize = 0;
             Clearbutton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            Clearbutton.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            Clearbutton.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Bold);
             Clearbutton.ForeColor = System.Drawing.Color.White;
             Clearbutton.Location = new System.Drawing.Point(220, 12);
             Clearbutton.Size = new System.Drawing.Size(130, 38);
@@ -281,7 +281,7 @@ namespace SuperMart_Pro.View.Accountant
             Cancelbutton.BackColor = System.Drawing.Color.FromArgb(220, 53, 69);
             Cancelbutton.FlatAppearance.BorderSize = 0;
             Cancelbutton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            Cancelbutton.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            Cancelbutton.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Bold);
             Cancelbutton.ForeColor = System.Drawing.Color.White;
             Cancelbutton.Location = new System.Drawing.Point(1126, 12);
             Cancelbutton.Size = new System.Drawing.Size(124, 38);
@@ -332,7 +332,7 @@ namespace SuperMart_Pro.View.Accountant
             identityGroupBox.BackColor = System.Drawing.Color.White;
             identityGroupBox.Controls.Add(identityTable);
             identityGroupBox.Dock = System.Windows.Forms.DockStyle.Top;
-            identityGroupBox.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            identityGroupBox.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Bold);
             identityGroupBox.ForeColor = System.Drawing.Color.FromArgb(24, 49, 83);
             identityGroupBox.Padding = new System.Windows.Forms.Padding(12);
             identityGroupBox.Size = new System.Drawing.Size(580, 480);
@@ -342,7 +342,7 @@ namespace SuperMart_Pro.View.Accountant
             identityTable.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 145F));
             identityTable.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             identityTable.Dock = System.Windows.Forms.DockStyle.Fill;
-            identityTable.Font = new System.Drawing.Font("Segoe UI", 9.2F);
+            identityTable.Font = new System.Drawing.Font("Times New Roman", 9.2F);
             identityTable.RowCount = 12;
             identityTable.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 32F));
             identityTable.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20F));
@@ -372,7 +372,7 @@ namespace SuperMart_Pro.View.Accountant
             identityTable.Controls.Add(accIdRow, 1, 0);
 
             AccountantIDErrorlabel.Dock = System.Windows.Forms.DockStyle.Fill;
-            AccountantIDErrorlabel.Font = new System.Drawing.Font("Segoe UI", 8.2F);
+            AccountantIDErrorlabel.Font = new System.Drawing.Font("Times New Roman", 8.2F);
             AccountantIDErrorlabel.ForeColor = System.Drawing.Color.FromArgb(200, 35, 51);
             identityTable.Controls.Add(AccountantIDErrorlabel, 1, 1);
 
@@ -391,7 +391,7 @@ namespace SuperMart_Pro.View.Accountant
             identityTable.Controls.Add(userIdRow, 1, 2);
 
             UserIDErrorlabel.Dock = System.Windows.Forms.DockStyle.Fill;
-            UserIDErrorlabel.Font = new System.Drawing.Font("Segoe UI", 8.2F);
+            UserIDErrorlabel.Font = new System.Drawing.Font("Times New Roman", 8.2F);
             UserIDErrorlabel.ForeColor = System.Drawing.Color.FromArgb(200, 35, 51);
             identityTable.Controls.Add(UserIDErrorlabel, 1, 3);
 
@@ -402,7 +402,7 @@ namespace SuperMart_Pro.View.Accountant
             FullNametextBox.Dock = System.Windows.Forms.DockStyle.Fill;
             identityTable.Controls.Add(FullNametextBox, 1, 4);
             FullNameErrorlabel.Dock = System.Windows.Forms.DockStyle.Fill;
-            FullNameErrorlabel.Font = new System.Drawing.Font("Segoe UI", 8.2F);
+            FullNameErrorlabel.Font = new System.Drawing.Font("Times New Roman", 8.2F);
             FullNameErrorlabel.ForeColor = System.Drawing.Color.FromArgb(200, 35, 51);
             identityTable.Controls.Add(FullNameErrorlabel, 1, 5);
 
@@ -414,7 +414,7 @@ namespace SuperMart_Pro.View.Accountant
             DateOfBirthdateTimePicker.Format = System.Windows.Forms.DateTimePickerFormat.Short;
             identityTable.Controls.Add(DateOfBirthdateTimePicker, 1, 6);
             DOBErrorlabel.Dock = System.Windows.Forms.DockStyle.Fill;
-            DOBErrorlabel.Font = new System.Drawing.Font("Segoe UI", 8.2F);
+            DOBErrorlabel.Font = new System.Drawing.Font("Times New Roman", 8.2F);
             DOBErrorlabel.ForeColor = System.Drawing.Color.FromArgb(200, 35, 51);
             identityTable.Controls.Add(DOBErrorlabel, 1, 7);
 
@@ -427,7 +427,7 @@ namespace SuperMart_Pro.View.Accountant
             GendercomboBox.Items.AddRange(new object[] { "Male", "Female", "Other" });
             identityTable.Controls.Add(GendercomboBox, 1, 8);
             GenderErrorlabel.Dock = System.Windows.Forms.DockStyle.Fill;
-            GenderErrorlabel.Font = new System.Drawing.Font("Segoe UI", 8.2F);
+            GenderErrorlabel.Font = new System.Drawing.Font("Times New Roman", 8.2F);
             GenderErrorlabel.ForeColor = System.Drawing.Color.FromArgb(200, 35, 51);
             identityTable.Controls.Add(GenderErrorlabel, 1, 9);
 
@@ -453,7 +453,7 @@ namespace SuperMart_Pro.View.Accountant
             identityTable.Controls.Add(photoContainerPanel, 1, 10);
 
             PhotoErrorlabel.Dock = System.Windows.Forms.DockStyle.Fill;
-            PhotoErrorlabel.Font = new System.Drawing.Font("Segoe UI", 8.2F);
+            PhotoErrorlabel.Font = new System.Drawing.Font("Times New Roman", 8.2F);
             PhotoErrorlabel.ForeColor = System.Drawing.Color.FromArgb(200, 35, 51);
             identityTable.Controls.Add(PhotoErrorlabel, 1, 11);
 
@@ -461,7 +461,7 @@ namespace SuperMart_Pro.View.Accountant
             contactGroupBox.BackColor = System.Drawing.Color.White;
             contactGroupBox.Controls.Add(contactTable);
             contactGroupBox.Dock = System.Windows.Forms.DockStyle.Top;
-            contactGroupBox.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            contactGroupBox.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Bold);
             contactGroupBox.ForeColor = System.Drawing.Color.FromArgb(24, 49, 83);
             contactGroupBox.Padding = new System.Windows.Forms.Padding(12);
             contactGroupBox.Size = new System.Drawing.Size(580, 236);
@@ -471,7 +471,7 @@ namespace SuperMart_Pro.View.Accountant
             contactTable.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 145F));
             contactTable.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             contactTable.Dock = System.Windows.Forms.DockStyle.Fill;
-            contactTable.Font = new System.Drawing.Font("Segoe UI", 9.2F);
+            contactTable.Font = new System.Drawing.Font("Times New Roman", 9.2F);
             contactTable.RowCount = 6;
             contactTable.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 32F));
             contactTable.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20F));
@@ -487,7 +487,7 @@ namespace SuperMart_Pro.View.Accountant
             PhoneNumbertextBox.Dock = System.Windows.Forms.DockStyle.Fill;
             contactTable.Controls.Add(PhoneNumbertextBox, 1, 0);
             PhoneErrorlabel.Dock = System.Windows.Forms.DockStyle.Fill;
-            PhoneErrorlabel.Font = new System.Drawing.Font("Segoe UI", 8.2F);
+            PhoneErrorlabel.Font = new System.Drawing.Font("Times New Roman", 8.2F);
             PhoneErrorlabel.ForeColor = System.Drawing.Color.FromArgb(200, 35, 51);
             contactTable.Controls.Add(PhoneErrorlabel, 1, 1);
 
@@ -498,7 +498,7 @@ namespace SuperMart_Pro.View.Accountant
             EmailtextBox.Dock = System.Windows.Forms.DockStyle.Fill;
             contactTable.Controls.Add(EmailtextBox, 1, 2);
             EmailErrorlabel.Dock = System.Windows.Forms.DockStyle.Fill;
-            EmailErrorlabel.Font = new System.Drawing.Font("Segoe UI", 8.2F);
+            EmailErrorlabel.Font = new System.Drawing.Font("Times New Roman", 8.2F);
             EmailErrorlabel.ForeColor = System.Drawing.Color.FromArgb(200, 35, 51);
             contactTable.Controls.Add(EmailErrorlabel, 1, 3);
 
@@ -509,7 +509,7 @@ namespace SuperMart_Pro.View.Accountant
             AddressrichTextBox.Dock = System.Windows.Forms.DockStyle.Fill;
             contactTable.Controls.Add(AddressrichTextBox, 1, 4);
             AddressErrorlabel.Dock = System.Windows.Forms.DockStyle.Fill;
-            AddressErrorlabel.Font = new System.Drawing.Font("Segoe UI", 8.2F);
+            AddressErrorlabel.Font = new System.Drawing.Font("Times New Roman", 8.2F);
             AddressErrorlabel.ForeColor = System.Drawing.Color.FromArgb(200, 35, 51);
             contactTable.Controls.Add(AddressErrorlabel, 1, 5);
 
@@ -517,7 +517,7 @@ namespace SuperMart_Pro.View.Accountant
             hrGroupBox.BackColor = System.Drawing.Color.White;
             hrGroupBox.Controls.Add(hrTable);
             hrGroupBox.Dock = System.Windows.Forms.DockStyle.Top;
-            hrGroupBox.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            hrGroupBox.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Bold);
             hrGroupBox.ForeColor = System.Drawing.Color.FromArgb(24, 49, 83);
             hrGroupBox.Padding = new System.Windows.Forms.Padding(12);
             hrGroupBox.Size = new System.Drawing.Size(580, 420);
@@ -527,7 +527,7 @@ namespace SuperMart_Pro.View.Accountant
             hrTable.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 145F));
             hrTable.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             hrTable.Dock = System.Windows.Forms.DockStyle.Fill;
-            hrTable.Font = new System.Drawing.Font("Segoe UI", 9.2F);
+            hrTable.Font = new System.Drawing.Font("Times New Roman", 9.2F);
             hrTable.RowCount = 13;
             hrTable.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 32F));
             hrTable.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 32F));
@@ -567,7 +567,7 @@ namespace SuperMart_Pro.View.Accountant
             NationalIDtextBox.Dock = System.Windows.Forms.DockStyle.Fill;
             hrTable.Controls.Add(NationalIDtextBox, 1, 2);
             NationalIDErrorlabel.Dock = System.Windows.Forms.DockStyle.Fill;
-            NationalIDErrorlabel.Font = new System.Drawing.Font("Segoe UI", 8.2F);
+            NationalIDErrorlabel.Font = new System.Drawing.Font("Times New Roman", 8.2F);
             NationalIDErrorlabel.ForeColor = System.Drawing.Color.FromArgb(200, 35, 51);
             hrTable.Controls.Add(NationalIDErrorlabel, 1, 3);
 
@@ -597,7 +597,7 @@ namespace SuperMart_Pro.View.Accountant
             EmergencyContactNametextBox.Dock = System.Windows.Forms.DockStyle.Fill;
             hrTable.Controls.Add(EmergencyContactNametextBox, 1, 6);
             EmergencyContactNameErrorlabel.Dock = System.Windows.Forms.DockStyle.Fill;
-            EmergencyContactNameErrorlabel.Font = new System.Drawing.Font("Segoe UI", 8.2F);
+            EmergencyContactNameErrorlabel.Font = new System.Drawing.Font("Times New Roman", 8.2F);
             EmergencyContactNameErrorlabel.ForeColor = System.Drawing.Color.FromArgb(200, 35, 51);
             hrTable.Controls.Add(EmergencyContactNameErrorlabel, 1, 7);
 
@@ -608,7 +608,7 @@ namespace SuperMart_Pro.View.Accountant
             EmergencyContactPhonetextBox.Dock = System.Windows.Forms.DockStyle.Fill;
             hrTable.Controls.Add(EmergencyContactPhonetextBox, 1, 8);
             EmergencyContactPhoneErrorlabel.Dock = System.Windows.Forms.DockStyle.Fill;
-            EmergencyContactPhoneErrorlabel.Font = new System.Drawing.Font("Segoe UI", 8.2F);
+            EmergencyContactPhoneErrorlabel.Font = new System.Drawing.Font("Times New Roman", 8.2F);
             EmergencyContactPhoneErrorlabel.ForeColor = System.Drawing.Color.FromArgb(200, 35, 51);
             hrTable.Controls.Add(EmergencyContactPhoneErrorlabel, 1, 9);
 
@@ -630,7 +630,7 @@ namespace SuperMart_Pro.View.Accountant
             TerminationDatedateTimePicker.ShowCheckBox = true;
             hrTable.Controls.Add(TerminationDatedateTimePicker, 1, 11);
             EmploymentDatesErrorlabel.Dock = System.Windows.Forms.DockStyle.Fill;
-            EmploymentDatesErrorlabel.Font = new System.Drawing.Font("Segoe UI", 8.2F);
+            EmploymentDatesErrorlabel.Font = new System.Drawing.Font("Times New Roman", 8.2F);
             EmploymentDatesErrorlabel.ForeColor = System.Drawing.Color.FromArgb(200, 35, 51);
             hrTable.Controls.Add(EmploymentDatesErrorlabel, 1, 12);
 
@@ -638,7 +638,7 @@ namespace SuperMart_Pro.View.Accountant
             credentialsGroupBox.BackColor = System.Drawing.Color.White;
             credentialsGroupBox.Controls.Add(credentialsTable);
             credentialsGroupBox.Dock = System.Windows.Forms.DockStyle.Top;
-            credentialsGroupBox.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            credentialsGroupBox.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Bold);
             credentialsGroupBox.ForeColor = System.Drawing.Color.FromArgb(24, 49, 83);
             credentialsGroupBox.Padding = new System.Windows.Forms.Padding(12);
             credentialsGroupBox.Size = new System.Drawing.Size(580, 440);
@@ -648,7 +648,7 @@ namespace SuperMart_Pro.View.Accountant
             credentialsTable.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 155F));
             credentialsTable.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             credentialsTable.Dock = System.Windows.Forms.DockStyle.Fill;
-            credentialsTable.Font = new System.Drawing.Font("Segoe UI", 9.2F);
+            credentialsTable.Font = new System.Drawing.Font("Times New Roman", 9.2F);
             credentialsTable.RowCount = 16;
             credentialsTable.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 30F));
             credentialsTable.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 18F));
@@ -674,7 +674,7 @@ namespace SuperMart_Pro.View.Accountant
             UsernametextBox.Dock = System.Windows.Forms.DockStyle.Fill;
             credentialsTable.Controls.Add(UsernametextBox, 1, 0);
             UsernameErrorlabel.Dock = System.Windows.Forms.DockStyle.Fill;
-            UsernameErrorlabel.Font = new System.Drawing.Font("Segoe UI", 8.2F);
+            UsernameErrorlabel.Font = new System.Drawing.Font("Times New Roman", 8.2F);
             UsernameErrorlabel.ForeColor = System.Drawing.Color.FromArgb(200, 35, 51);
             credentialsTable.Controls.Add(UsernameErrorlabel, 1, 1);
 
@@ -686,10 +686,10 @@ namespace SuperMart_Pro.View.Accountant
             PasswordtextBox.UseSystemPasswordChar = true;
             credentialsTable.Controls.Add(PasswordtextBox, 1, 2);
             PasswordStrengthlabel.Dock = System.Windows.Forms.DockStyle.Fill;
-            PasswordStrengthlabel.Font = new System.Drawing.Font("Segoe UI", 8.2F);
+            PasswordStrengthlabel.Font = new System.Drawing.Font("Times New Roman", 8.2F);
             credentialsTable.Controls.Add(PasswordStrengthlabel, 1, 3);
             PasswordErrorlabel.Dock = System.Windows.Forms.DockStyle.Fill;
-            PasswordErrorlabel.Font = new System.Drawing.Font("Segoe UI", 8.2F);
+            PasswordErrorlabel.Font = new System.Drawing.Font("Times New Roman", 8.2F);
             PasswordErrorlabel.ForeColor = System.Drawing.Color.FromArgb(200, 35, 51);
             credentialsTable.Controls.Add(PasswordErrorlabel, 1, 4);
 
@@ -701,10 +701,10 @@ namespace SuperMart_Pro.View.Accountant
             ConfirmPasswordtextBox.UseSystemPasswordChar = true;
             credentialsTable.Controls.Add(ConfirmPasswordtextBox, 1, 5);
             PasswordMatchlabel.Dock = System.Windows.Forms.DockStyle.Fill;
-            PasswordMatchlabel.Font = new System.Drawing.Font("Segoe UI", 8.2F);
+            PasswordMatchlabel.Font = new System.Drawing.Font("Times New Roman", 8.2F);
             credentialsTable.Controls.Add(PasswordMatchlabel, 1, 6);
             ConfirmPasswordErrorlabel.Dock = System.Windows.Forms.DockStyle.Fill;
-            ConfirmPasswordErrorlabel.Font = new System.Drawing.Font("Segoe UI", 8.2F);
+            ConfirmPasswordErrorlabel.Font = new System.Drawing.Font("Times New Roman", 8.2F);
             ConfirmPasswordErrorlabel.ForeColor = System.Drawing.Color.FromArgb(200, 35, 51);
             credentialsTable.Controls.Add(ConfirmPasswordErrorlabel, 1, 7);
 
@@ -716,7 +716,7 @@ namespace SuperMart_Pro.View.Accountant
             SecurityQuestion1comboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             credentialsTable.Controls.Add(SecurityQuestion1comboBox, 1, 8);
             SecurityQuestion1Errorlabel.Dock = System.Windows.Forms.DockStyle.Fill;
-            SecurityQuestion1Errorlabel.Font = new System.Drawing.Font("Segoe UI", 8.2F);
+            SecurityQuestion1Errorlabel.Font = new System.Drawing.Font("Times New Roman", 8.2F);
             SecurityQuestion1Errorlabel.ForeColor = System.Drawing.Color.FromArgb(200, 35, 51);
             credentialsTable.Controls.Add(SecurityQuestion1Errorlabel, 1, 9);
 
@@ -727,7 +727,7 @@ namespace SuperMart_Pro.View.Accountant
             SecurityAnswer1textBox.Dock = System.Windows.Forms.DockStyle.Fill;
             credentialsTable.Controls.Add(SecurityAnswer1textBox, 1, 10);
             SecurityAnswer1Errorlabel.Dock = System.Windows.Forms.DockStyle.Fill;
-            SecurityAnswer1Errorlabel.Font = new System.Drawing.Font("Segoe UI", 8.2F);
+            SecurityAnswer1Errorlabel.Font = new System.Drawing.Font("Times New Roman", 8.2F);
             SecurityAnswer1Errorlabel.ForeColor = System.Drawing.Color.FromArgb(200, 35, 51);
             credentialsTable.Controls.Add(SecurityAnswer1Errorlabel, 1, 11);
 
@@ -739,7 +739,7 @@ namespace SuperMart_Pro.View.Accountant
             SecurityQuestion2comboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             credentialsTable.Controls.Add(SecurityQuestion2comboBox, 1, 12);
             SecurityQuestion2Errorlabel.Dock = System.Windows.Forms.DockStyle.Fill;
-            SecurityQuestion2Errorlabel.Font = new System.Drawing.Font("Segoe UI", 8.2F);
+            SecurityQuestion2Errorlabel.Font = new System.Drawing.Font("Times New Roman", 8.2F);
             SecurityQuestion2Errorlabel.ForeColor = System.Drawing.Color.FromArgb(200, 35, 51);
             credentialsTable.Controls.Add(SecurityQuestion2Errorlabel, 1, 13);
 
@@ -750,7 +750,7 @@ namespace SuperMart_Pro.View.Accountant
             SecurityAnswer2textBox.Dock = System.Windows.Forms.DockStyle.Fill;
             credentialsTable.Controls.Add(SecurityAnswer2textBox, 1, 14);
             SecurityAnswer2Errorlabel.Dock = System.Windows.Forms.DockStyle.Fill;
-            SecurityAnswer2Errorlabel.Font = new System.Drawing.Font("Segoe UI", 8.2F);
+            SecurityAnswer2Errorlabel.Font = new System.Drawing.Font("Times New Roman", 8.2F);
             SecurityAnswer2Errorlabel.ForeColor = System.Drawing.Color.FromArgb(200, 35, 51);
             credentialsTable.Controls.Add(SecurityAnswer2Errorlabel, 1, 15);
 
@@ -758,7 +758,7 @@ namespace SuperMart_Pro.View.Accountant
             roleGovernanceGroupBox.BackColor = System.Drawing.Color.White;
             roleGovernanceGroupBox.Controls.Add(roleGovernanceTable);
             roleGovernanceGroupBox.Dock = System.Windows.Forms.DockStyle.Top;
-            roleGovernanceGroupBox.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            roleGovernanceGroupBox.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Bold);
             roleGovernanceGroupBox.ForeColor = System.Drawing.Color.FromArgb(24, 49, 83);
             roleGovernanceGroupBox.Padding = new System.Windows.Forms.Padding(12);
             roleGovernanceGroupBox.Size = new System.Drawing.Size(580, 360);
@@ -768,7 +768,7 @@ namespace SuperMart_Pro.View.Accountant
             roleGovernanceTable.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 155F));
             roleGovernanceTable.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             roleGovernanceTable.Dock = System.Windows.Forms.DockStyle.Fill;
-            roleGovernanceTable.Font = new System.Drawing.Font("Segoe UI", 9.2F);
+            roleGovernanceTable.Font = new System.Drawing.Font("Times New Roman", 9.2F);
             roleGovernanceTable.RowCount = 12;
             roleGovernanceTable.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 30F));
             roleGovernanceTable.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 18F));
@@ -791,7 +791,7 @@ namespace SuperMart_Pro.View.Accountant
             RolecomboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             roleGovernanceTable.Controls.Add(RolecomboBox, 1, 0);
             RoleErrorlabel.Dock = System.Windows.Forms.DockStyle.Fill;
-            RoleErrorlabel.Font = new System.Drawing.Font("Segoe UI", 8.2F);
+            RoleErrorlabel.Font = new System.Drawing.Font("Times New Roman", 8.2F);
             RoleErrorlabel.ForeColor = System.Drawing.Color.FromArgb(200, 35, 51);
             roleGovernanceTable.Controls.Add(RoleErrorlabel, 1, 1);
 
@@ -803,7 +803,7 @@ namespace SuperMart_Pro.View.Accountant
             SubRolecomboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             roleGovernanceTable.Controls.Add(SubRolecomboBox, 1, 2);
             SubRoleErrorlabel.Dock = System.Windows.Forms.DockStyle.Fill;
-            SubRoleErrorlabel.Font = new System.Drawing.Font("Segoe UI", 8.2F);
+            SubRoleErrorlabel.Font = new System.Drawing.Font("Times New Roman", 8.2F);
             SubRoleErrorlabel.ForeColor = System.Drawing.Color.FromArgb(200, 35, 51);
             roleGovernanceTable.Controls.Add(SubRoleErrorlabel, 1, 3);
 
@@ -815,7 +815,7 @@ namespace SuperMart_Pro.View.Accountant
             BranchcomboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             roleGovernanceTable.Controls.Add(BranchcomboBox, 1, 4);
             BranchErrorlabel.Dock = System.Windows.Forms.DockStyle.Fill;
-            BranchErrorlabel.Font = new System.Drawing.Font("Segoe UI", 8.2F);
+            BranchErrorlabel.Font = new System.Drawing.Font("Times New Roman", 8.2F);
             BranchErrorlabel.ForeColor = System.Drawing.Color.FromArgb(200, 35, 51);
             roleGovernanceTable.Controls.Add(BranchErrorlabel, 1, 5);
 
@@ -835,7 +835,7 @@ namespace SuperMart_Pro.View.Accountant
             AssignedCostCenterCodetextBox.PlaceholderText = "e.g., CC-FIN-01";
             roleGovernanceTable.Controls.Add(AssignedCostCenterCodetextBox, 1, 7);
             CostCenterErrorlabel.Dock = System.Windows.Forms.DockStyle.Fill;
-            CostCenterErrorlabel.Font = new System.Drawing.Font("Segoe UI", 8.2F);
+            CostCenterErrorlabel.Font = new System.Drawing.Font("Times New Roman", 8.2F);
             CostCenterErrorlabel.ForeColor = System.Drawing.Color.FromArgb(200, 35, 51);
             roleGovernanceTable.Controls.Add(CostCenterErrorlabel, 1, 8);
 
@@ -847,7 +847,7 @@ namespace SuperMart_Pro.View.Accountant
             CertificationIDtextBox.PlaceholderText = "Optional (e.g., CA-1042 / CMA-2088)";
             roleGovernanceTable.Controls.Add(CertificationIDtextBox, 1, 9);
             CertificationIDErrorlabel.Dock = System.Windows.Forms.DockStyle.Fill;
-            CertificationIDErrorlabel.Font = new System.Drawing.Font("Segoe UI", 8.2F);
+            CertificationIDErrorlabel.Font = new System.Drawing.Font("Times New Roman", 8.2F);
             CertificationIDErrorlabel.ForeColor = System.Drawing.Color.FromArgb(200, 35, 51);
             roleGovernanceTable.Controls.Add(CertificationIDErrorlabel, 1, 10);
 
@@ -864,7 +864,7 @@ namespace SuperMart_Pro.View.Accountant
             limitsGroupBox.BackColor = System.Drawing.Color.White;
             limitsGroupBox.Controls.Add(limitsTable);
             limitsGroupBox.Dock = System.Windows.Forms.DockStyle.Top;
-            limitsGroupBox.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            limitsGroupBox.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Bold);
             limitsGroupBox.ForeColor = System.Drawing.Color.FromArgb(24, 49, 83);
             limitsGroupBox.Padding = new System.Windows.Forms.Padding(12);
             limitsGroupBox.Size = new System.Drawing.Size(580, 178);
@@ -874,7 +874,7 @@ namespace SuperMart_Pro.View.Accountant
             limitsTable.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 180F));
             limitsTable.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             limitsTable.Dock = System.Windows.Forms.DockStyle.Fill;
-            limitsTable.Font = new System.Drawing.Font("Segoe UI", 9.2F);
+            limitsTable.Font = new System.Drawing.Font("Times New Roman", 9.2F);
             limitsTable.RowCount = 4;
             limitsTable.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 32F));
             limitsTable.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 32F));
@@ -925,7 +925,7 @@ namespace SuperMart_Pro.View.Accountant
             securityShiftGroupBox.BackColor = System.Drawing.Color.White;
             securityShiftGroupBox.Controls.Add(securityShiftTable);
             securityShiftGroupBox.Dock = System.Windows.Forms.DockStyle.Top;
-            securityShiftGroupBox.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            securityShiftGroupBox.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Bold);
             securityShiftGroupBox.ForeColor = System.Drawing.Color.FromArgb(24, 49, 83);
             securityShiftGroupBox.Padding = new System.Windows.Forms.Padding(12);
             securityShiftGroupBox.Size = new System.Drawing.Size(580, 315);
@@ -935,7 +935,7 @@ namespace SuperMart_Pro.View.Accountant
             securityShiftTable.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 165F));
             securityShiftTable.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             securityShiftTable.Dock = System.Windows.Forms.DockStyle.Fill;
-            securityShiftTable.Font = new System.Drawing.Font("Segoe UI", 9.2F);
+            securityShiftTable.Font = new System.Drawing.Font("Times New Roman", 9.2F);
             securityShiftTable.RowCount = 11;
             securityShiftTable.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 26F));
             securityShiftTable.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 30F));
@@ -962,7 +962,7 @@ namespace SuperMart_Pro.View.Accountant
             TwoFactorMethodcomboBox.Items.AddRange(new object[] { "None", "Email", "SMS", "Authenticator" });
             securityShiftTable.Controls.Add(TwoFactorMethodcomboBox, 1, 1);
             TwoFactorMethodErrorlabel.Dock = System.Windows.Forms.DockStyle.Fill;
-            TwoFactorMethodErrorlabel.Font = new System.Drawing.Font("Segoe UI", 8.2F);
+            TwoFactorMethodErrorlabel.Font = new System.Drawing.Font("Times New Roman", 8.2F);
             TwoFactorMethodErrorlabel.ForeColor = System.Drawing.Color.FromArgb(200, 35, 51);
             securityShiftTable.Controls.Add(TwoFactorMethodErrorlabel, 1, 2);
 
@@ -976,7 +976,7 @@ namespace SuperMart_Pro.View.Accountant
             PinPasswordtextBox.UseSystemPasswordChar = true;
             securityShiftTable.Controls.Add(PinPasswordtextBox, 1, 3);
             PinErrorlabel.Dock = System.Windows.Forms.DockStyle.Fill;
-            PinErrorlabel.Font = new System.Drawing.Font("Segoe UI", 8.2F);
+            PinErrorlabel.Font = new System.Drawing.Font("Times New Roman", 8.2F);
             PinErrorlabel.ForeColor = System.Drawing.Color.FromArgb(200, 35, 51);
             securityShiftTable.Controls.Add(PinErrorlabel, 1, 4);
 
@@ -999,7 +999,7 @@ namespace SuperMart_Pro.View.Accountant
             PasswordExpiresAtdateTimePicker.ShowCheckBox = true;
             securityShiftTable.Controls.Add(PasswordExpiresAtdateTimePicker, 1, 6);
             PasswordExpiresAtErrorlabel.Dock = System.Windows.Forms.DockStyle.Fill;
-            PasswordExpiresAtErrorlabel.Font = new System.Drawing.Font("Segoe UI", 8.2F);
+            PasswordExpiresAtErrorlabel.Font = new System.Drawing.Font("Times New Roman", 8.2F);
             PasswordExpiresAtErrorlabel.ForeColor = System.Drawing.Color.FromArgb(200, 35, 51);
             securityShiftTable.Controls.Add(PasswordExpiresAtErrorlabel, 1, 7);
 
@@ -1025,7 +1025,7 @@ namespace SuperMart_Pro.View.Accountant
             ShiftEndTimedateTimePicker.ShowUpDown = true;
             securityShiftTable.Controls.Add(ShiftEndTimedateTimePicker, 1, 9);
             ShiftHoursErrorlabel.Dock = System.Windows.Forms.DockStyle.Fill;
-            ShiftHoursErrorlabel.Font = new System.Drawing.Font("Segoe UI", 8.2F);
+            ShiftHoursErrorlabel.Font = new System.Drawing.Font("Times New Roman", 8.2F);
             ShiftHoursErrorlabel.ForeColor = System.Drawing.Color.FromArgb(200, 35, 51);
             securityShiftTable.Controls.Add(ShiftHoursErrorlabel, 1, 10);
 
@@ -1035,7 +1035,7 @@ namespace SuperMart_Pro.View.Accountant
             permissionsGroupBox.Controls.Add(labelNotes);
             permissionsGroupBox.Controls.Add(permissionsFlowPanel);
             permissionsGroupBox.Dock = System.Windows.Forms.DockStyle.Top;
-            permissionsGroupBox.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            permissionsGroupBox.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Bold);
             permissionsGroupBox.ForeColor = System.Drawing.Color.FromArgb(24, 49, 83);
             permissionsGroupBox.Padding = new System.Windows.Forms.Padding(12);
             permissionsGroupBox.Size = new System.Drawing.Size(580, 236);
@@ -1050,7 +1050,7 @@ namespace SuperMart_Pro.View.Accountant
             permissionsFlowPanel.Controls.Add(CanManageTaxCompliancecheckBox);
             permissionsFlowPanel.Controls.Add(CanReconcileSupplierscheckBox);
             permissionsFlowPanel.Dock = System.Windows.Forms.DockStyle.Top;
-            permissionsFlowPanel.Font = new System.Drawing.Font("Segoe UI", 9.2F);
+            permissionsFlowPanel.Font = new System.Drawing.Font("Times New Roman", 9.2F);
             permissionsFlowPanel.Size = new System.Drawing.Size(556, 112);
 
             CanManageExpensescheckBox.AutoSize = true;
@@ -1086,12 +1086,12 @@ namespace SuperMart_Pro.View.Accountant
             CanReconcileSupplierscheckBox.Text = "Reconcile Suppliers";
 
             labelNotes.Dock = System.Windows.Forms.DockStyle.Top;
-            labelNotes.Font = new System.Drawing.Font("Segoe UI", 9.2F);
+            labelNotes.Font = new System.Drawing.Font("Times New Roman", 9.2F);
             labelNotes.Size = new System.Drawing.Size(556, 22);
             labelNotes.Text = "Notes";
 
             NotesrichTextBox.Dock = System.Windows.Forms.DockStyle.Fill;
-            NotesrichTextBox.Font = new System.Drawing.Font("Segoe UI", 9.2F);
+            NotesrichTextBox.Font = new System.Drawing.Font("Times New Roman", 9.2F);
 
             // AddAccountantGUI
             AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
@@ -1100,6 +1100,7 @@ namespace SuperMart_Pro.View.Accountant
             Controls.Add(mainScrollPanel);
             Controls.Add(footerPanel);
             Controls.Add(headerPanel);
+            Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
             MinimumSize = new System.Drawing.Size(1024, 680);
             Name = "AddAccountantGUI";
             StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;

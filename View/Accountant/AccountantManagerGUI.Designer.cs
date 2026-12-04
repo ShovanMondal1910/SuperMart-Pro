@@ -1,4 +1,4 @@
-namespace SuperMart_Pro.View.Accountant
+﻿namespace SuperMart_Pro.View.Accountant
 {
     partial class AccountantManagerGUI
     {
@@ -202,7 +202,7 @@ namespace SuperMart_Pro.View.Accountant
             leftHeaderPanel.Size = new System.Drawing.Size(516, 44);
 
             DirectoryTitlelabel.AutoSize = true;
-            DirectoryTitlelabel.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Bold);
+            DirectoryTitlelabel.Font = new System.Drawing.Font("Times New Roman", 14F, System.Drawing.FontStyle.Bold);
             DirectoryTitlelabel.ForeColor = System.Drawing.Color.FromArgb(24, 49, 83);
             DirectoryTitlelabel.Location = new System.Drawing.Point(2, 8);
             DirectoryTitlelabel.Text = "Accountant Directory";
@@ -211,7 +211,7 @@ namespace SuperMart_Pro.View.Accountant
             AddNewbutton.BackColor = System.Drawing.Color.FromArgb(13, 110, 253);
             AddNewbutton.FlatAppearance.BorderSize = 0;
             AddNewbutton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            AddNewbutton.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            AddNewbutton.Font = new System.Drawing.Font("Times New Roman", 9.5F, System.Drawing.FontStyle.Bold);
             AddNewbutton.ForeColor = System.Drawing.Color.White;
             AddNewbutton.Location = new System.Drawing.Point(364, 5);
             AddNewbutton.Size = new System.Drawing.Size(150, 34);
@@ -226,7 +226,7 @@ namespace SuperMart_Pro.View.Accountant
             searchPanel.Size = new System.Drawing.Size(516, 66);
 
             SearchtextBox.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
-            SearchtextBox.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            SearchtextBox.Font = new System.Drawing.Font("Times New Roman", 9.5F);
             SearchtextBox.Location = new System.Drawing.Point(2, 6);
             SearchtextBox.PlaceholderText = "Search by ID, Name, Username, Cost Center, Cert ID...";
             SearchtextBox.Size = new System.Drawing.Size(344, 24);
@@ -235,7 +235,7 @@ namespace SuperMart_Pro.View.Accountant
             Searchbutton.BackColor = System.Drawing.Color.FromArgb(24, 49, 83);
             Searchbutton.FlatAppearance.BorderSize = 0;
             Searchbutton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            Searchbutton.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            Searchbutton.Font = new System.Drawing.Font("Times New Roman", 9F, System.Drawing.FontStyle.Bold);
             Searchbutton.ForeColor = System.Drawing.Color.White;
             Searchbutton.Location = new System.Drawing.Point(354, 4);
             Searchbutton.Size = new System.Drawing.Size(78, 28);
@@ -246,7 +246,7 @@ namespace SuperMart_Pro.View.Accountant
             ClearSearchbutton.BackColor = System.Drawing.Color.FromArgb(236, 240, 245);
             ClearSearchbutton.FlatAppearance.BorderSize = 0;
             ClearSearchbutton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            ClearSearchbutton.Font = new System.Drawing.Font("Segoe UI", 9F);
+            ClearSearchbutton.Font = new System.Drawing.Font("Times New Roman", 9F);
             ClearSearchbutton.ForeColor = System.Drawing.Color.FromArgb(40, 50, 65);
             ClearSearchbutton.Location = new System.Drawing.Point(438, 4);
             ClearSearchbutton.Size = new System.Drawing.Size(76, 28);
@@ -254,13 +254,13 @@ namespace SuperMart_Pro.View.Accountant
             ClearSearchbutton.UseVisualStyleBackColor = false;
 
             ActiveOnlycheckBox.AutoSize = true;
-            ActiveOnlycheckBox.Font = new System.Drawing.Font("Segoe UI", 9F);
+            ActiveOnlycheckBox.Font = new System.Drawing.Font("Times New Roman", 9F);
             ActiveOnlycheckBox.Location = new System.Drawing.Point(2, 39);
             ActiveOnlycheckBox.Text = "Active Accountants Only";
             ActiveOnlycheckBox.UseVisualStyleBackColor = true;
 
             StatusSummarylabel.Dock = System.Windows.Forms.DockStyle.Bottom;
-            StatusSummarylabel.Font = new System.Drawing.Font("Segoe UI", 9F);
+            StatusSummarylabel.Font = new System.Drawing.Font("Times New Roman", 9F);
             StatusSummarylabel.ForeColor = System.Drawing.Color.FromArgb(80, 95, 110);
             StatusSummarylabel.Size = new System.Drawing.Size(516, 26);
             StatusSummarylabel.Text = "0 records loaded.";
@@ -340,17 +340,17 @@ namespace SuperMart_Pro.View.Accountant
             actingAdminPanel.Size = new System.Drawing.Size(790, 56);
 
             labelActingAdmin.AutoSize = true;
-            labelActingAdmin.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            labelActingAdmin.Font = new System.Drawing.Font("Times New Roman", 9.5F, System.Drawing.FontStyle.Bold);
             labelActingAdmin.Location = new System.Drawing.Point(12, 18);
             labelActingAdmin.Text = "Acting Admin:";
 
             ActingAdmincomboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            ActingAdmincomboBox.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            ActingAdmincomboBox.Font = new System.Drawing.Font("Times New Roman", 9.5F);
             ActingAdmincomboBox.Location = new System.Drawing.Point(118, 14);
             ActingAdmincomboBox.Size = new System.Drawing.Size(290, 24);
 
             ActingAdminRolelabel.AutoSize = true;
-            ActingAdminRolelabel.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            ActingAdminRolelabel.Font = new System.Drawing.Font("Times New Roman", 9F, System.Drawing.FontStyle.Bold);
             ActingAdminRolelabel.Location = new System.Drawing.Point(420, 18);
             ActingAdminRolelabel.Text = "Privilege: None";
 
@@ -358,7 +358,7 @@ namespace SuperMart_Pro.View.Accountant
             Reloadbutton.BackColor = System.Drawing.Color.FromArgb(236, 240, 245);
             Reloadbutton.FlatAppearance.BorderSize = 0;
             Reloadbutton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            Reloadbutton.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            Reloadbutton.Font = new System.Drawing.Font("Times New Roman", 9F, System.Drawing.FontStyle.Bold);
             Reloadbutton.Location = new System.Drawing.Point(680, 12);
             Reloadbutton.Size = new System.Drawing.Size(96, 30);
             Reloadbutton.Text = "Refresh All";
@@ -375,7 +375,7 @@ namespace SuperMart_Pro.View.Accountant
             Savebutton.BackColor = System.Drawing.Color.FromArgb(25, 135, 84);
             Savebutton.FlatAppearance.BorderSize = 0;
             Savebutton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            Savebutton.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            Savebutton.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Bold);
             Savebutton.ForeColor = System.Drawing.Color.White;
             Savebutton.Location = new System.Drawing.Point(14, 10);
             Savebutton.Size = new System.Drawing.Size(160, 35);
@@ -385,7 +385,7 @@ namespace SuperMart_Pro.View.Accountant
             Deletebutton.BackColor = System.Drawing.Color.FromArgb(220, 53, 69);
             Deletebutton.FlatAppearance.BorderSize = 0;
             Deletebutton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            Deletebutton.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            Deletebutton.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Bold);
             Deletebutton.ForeColor = System.Drawing.Color.White;
             Deletebutton.Location = new System.Drawing.Point(186, 10);
             Deletebutton.Size = new System.Drawing.Size(160, 35);
@@ -396,7 +396,7 @@ namespace SuperMart_Pro.View.Accountant
             ClearSelectionbutton.BackColor = System.Drawing.Color.FromArgb(108, 117, 125);
             ClearSelectionbutton.FlatAppearance.BorderSize = 0;
             ClearSelectionbutton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            ClearSelectionbutton.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            ClearSelectionbutton.Font = new System.Drawing.Font("Times New Roman", 9.5F, System.Drawing.FontStyle.Bold);
             ClearSelectionbutton.ForeColor = System.Drawing.Color.White;
             ClearSelectionbutton.Location = new System.Drawing.Point(640, 10);
             ClearSelectionbutton.Size = new System.Drawing.Size(134, 35);
@@ -414,7 +414,7 @@ namespace SuperMart_Pro.View.Accountant
             section1GroupBox.BackColor = System.Drawing.Color.White;
             section1GroupBox.Controls.Add(section1Table);
             section1GroupBox.Dock = System.Windows.Forms.DockStyle.Top;
-            section1GroupBox.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            section1GroupBox.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Bold);
             section1GroupBox.ForeColor = System.Drawing.Color.FromArgb(24, 49, 83);
             section1GroupBox.Padding = new System.Windows.Forms.Padding(12);
             section1GroupBox.Size = new System.Drawing.Size(760, 240);
@@ -426,7 +426,7 @@ namespace SuperMart_Pro.View.Accountant
             section1Table.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 130F));
             section1Table.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
             section1Table.Dock = System.Windows.Forms.DockStyle.Fill;
-            section1Table.Font = new System.Drawing.Font("Segoe UI", 9.2F);
+            section1Table.Font = new System.Drawing.Font("Times New Roman", 9.2F);
             section1Table.RowCount = 5;
             section1Table.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 36F));
             section1Table.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 36F));
@@ -518,14 +518,14 @@ namespace SuperMart_Pro.View.Accountant
             section3GroupBox.Controls.Add(section3Table);
             section3GroupBox.Controls.Add(Section3Restrictionlabel);
             section3GroupBox.Dock = System.Windows.Forms.DockStyle.Top;
-            section3GroupBox.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            section3GroupBox.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Bold);
             section3GroupBox.ForeColor = System.Drawing.Color.FromArgb(24, 49, 83);
             section3GroupBox.Padding = new System.Windows.Forms.Padding(12);
             section3GroupBox.Size = new System.Drawing.Size(760, 660);
             section3GroupBox.Text = "Section 3: Finance Governance, Authority Limits && Accounting Rights (SuperAdmin Only)";
 
             Section3Restrictionlabel.Dock = System.Windows.Forms.DockStyle.Top;
-            Section3Restrictionlabel.Font = new System.Drawing.Font("Segoe UI", 8.8F, System.Drawing.FontStyle.Italic);
+            Section3Restrictionlabel.Font = new System.Drawing.Font("Times New Roman", 8.8F, System.Drawing.FontStyle.Italic);
             Section3Restrictionlabel.ForeColor = System.Drawing.Color.FromArgb(180, 83, 9);
             Section3Restrictionlabel.Size = new System.Drawing.Size(736, 22);
             Section3Restrictionlabel.Text = "Read-only for standard Admins; select a SuperAdmin to modify Section 3.";
@@ -536,7 +536,7 @@ namespace SuperMart_Pro.View.Accountant
             section3Table.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 155F));
             section3Table.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
             section3Table.Dock = System.Windows.Forms.DockStyle.Fill;
-            section3Table.Font = new System.Drawing.Font("Segoe UI", 9.2F);
+            section3Table.Font = new System.Drawing.Font("Times New Roman", 9.2F);
             section3Table.RowCount = 12;
             section3Table.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 36F));
             section3Table.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 36F));
@@ -784,7 +784,7 @@ namespace SuperMart_Pro.View.Accountant
             section4GroupBox.BackColor = System.Drawing.Color.White;
             section4GroupBox.Controls.Add(section4Table);
             section4GroupBox.Dock = System.Windows.Forms.DockStyle.Top;
-            section4GroupBox.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            section4GroupBox.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Bold);
             section4GroupBox.ForeColor = System.Drawing.Color.FromArgb(24, 49, 83);
             section4GroupBox.Padding = new System.Windows.Forms.Padding(12);
             section4GroupBox.Size = new System.Drawing.Size(760, 275);
@@ -796,7 +796,7 @@ namespace SuperMart_Pro.View.Accountant
             section4Table.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 155F));
             section4Table.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
             section4Table.Dock = System.Windows.Forms.DockStyle.Fill;
-            section4Table.Font = new System.Drawing.Font("Segoe UI", 9.2F);
+            section4Table.Font = new System.Drawing.Font("Times New Roman", 9.2F);
             section4Table.RowCount = 6;
             section4Table.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 36F));
             section4Table.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 36F));
@@ -921,6 +921,7 @@ namespace SuperMart_Pro.View.Accountant
             AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             ClientSize = new System.Drawing.Size(1360, 820);
             Controls.Add(mainSplitContainer);
+            Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
             MinimumSize = new System.Drawing.Size(1080, 680);
             Name = "AccountantManagerGUI";
             StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;

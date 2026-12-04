@@ -1,4 +1,4 @@
-namespace SuperMart_Pro.View.InventoryStaff
+﻿namespace SuperMart_Pro.View.InventoryStaff
 {
     partial class InventoryStaffManagerGUI
     {
@@ -211,7 +211,7 @@ namespace SuperMart_Pro.View.InventoryStaff
             leftHeaderPanel.TabIndex = 0;
 
             DirectoryTitlelabel.AutoSize = true;
-            DirectoryTitlelabel.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Bold);
+            DirectoryTitlelabel.Font = new System.Drawing.Font("Times New Roman", 14F, System.Drawing.FontStyle.Bold);
             DirectoryTitlelabel.ForeColor = System.Drawing.Color.FromArgb(24, 49, 83);
             DirectoryTitlelabel.Location = new System.Drawing.Point(2, 8);
             DirectoryTitlelabel.Name = "DirectoryTitlelabel";
@@ -223,7 +223,7 @@ namespace SuperMart_Pro.View.InventoryStaff
             AddNewbutton.BackColor = System.Drawing.Color.FromArgb(13, 110, 253);
             AddNewbutton.FlatAppearance.BorderSize = 0;
             AddNewbutton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            AddNewbutton.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            AddNewbutton.Font = new System.Drawing.Font("Times New Roman", 9.5F, System.Drawing.FontStyle.Bold);
             AddNewbutton.ForeColor = System.Drawing.Color.White;
             AddNewbutton.Location = new System.Drawing.Point(374, 5);
             AddNewbutton.Name = "AddNewbutton";
@@ -244,7 +244,7 @@ namespace SuperMart_Pro.View.InventoryStaff
             searchPanel.TabIndex = 1;
 
             SearchtextBox.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
-            SearchtextBox.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            SearchtextBox.Font = new System.Drawing.Font("Times New Roman", 9.5F);
             SearchtextBox.Location = new System.Drawing.Point(2, 6);
             SearchtextBox.Name = "SearchtextBox";
             SearchtextBox.PlaceholderText = "Search by Staff ID, Name, Username, Warehouse, Zone...";
@@ -255,7 +255,7 @@ namespace SuperMart_Pro.View.InventoryStaff
             Searchbutton.BackColor = System.Drawing.Color.FromArgb(24, 49, 83);
             Searchbutton.FlatAppearance.BorderSize = 0;
             Searchbutton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            Searchbutton.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            Searchbutton.Font = new System.Drawing.Font("Times New Roman", 9F, System.Drawing.FontStyle.Bold);
             Searchbutton.ForeColor = System.Drawing.Color.White;
             Searchbutton.Location = new System.Drawing.Point(354, 4);
             Searchbutton.Name = "Searchbutton";
@@ -268,7 +268,7 @@ namespace SuperMart_Pro.View.InventoryStaff
             ClearSearchbutton.BackColor = System.Drawing.Color.FromArgb(236, 240, 245);
             ClearSearchbutton.FlatAppearance.BorderSize = 0;
             ClearSearchbutton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            ClearSearchbutton.Font = new System.Drawing.Font("Segoe UI", 9F);
+            ClearSearchbutton.Font = new System.Drawing.Font("Times New Roman", 9F);
             ClearSearchbutton.ForeColor = System.Drawing.Color.FromArgb(40, 50, 65);
             ClearSearchbutton.Location = new System.Drawing.Point(438, 4);
             ClearSearchbutton.Name = "ClearSearchbutton";
@@ -278,7 +278,7 @@ namespace SuperMart_Pro.View.InventoryStaff
             ClearSearchbutton.UseVisualStyleBackColor = false;
 
             ActiveOnlycheckBox.AutoSize = true;
-            ActiveOnlycheckBox.Font = new System.Drawing.Font("Segoe UI", 9F);
+            ActiveOnlycheckBox.Font = new System.Drawing.Font("Times New Roman", 9F);
             ActiveOnlycheckBox.Location = new System.Drawing.Point(2, 39);
             ActiveOnlycheckBox.Name = "ActiveOnlycheckBox";
             ActiveOnlycheckBox.Size = new System.Drawing.Size(134, 19);
@@ -288,7 +288,7 @@ namespace SuperMart_Pro.View.InventoryStaff
 
             // StatusSummarylabel
             StatusSummarylabel.Dock = System.Windows.Forms.DockStyle.Bottom;
-            StatusSummarylabel.Font = new System.Drawing.Font("Segoe UI", 9F);
+            StatusSummarylabel.Font = new System.Drawing.Font("Times New Roman", 9F);
             StatusSummarylabel.ForeColor = System.Drawing.Color.FromArgb(80, 95, 110);
             StatusSummarylabel.Location = new System.Drawing.Point(12, 782);
             StatusSummarylabel.Name = "StatusSummarylabel";
@@ -384,7 +384,7 @@ namespace SuperMart_Pro.View.InventoryStaff
             actingAdminPanel.TabIndex = 0;
 
             labelActingAdmin.AutoSize = true;
-            labelActingAdmin.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            labelActingAdmin.Font = new System.Drawing.Font("Times New Roman", 9.5F, System.Drawing.FontStyle.Bold);
             labelActingAdmin.Location = new System.Drawing.Point(12, 18);
             labelActingAdmin.Name = "labelActingAdmin";
             labelActingAdmin.Size = new System.Drawing.Size(100, 17);
@@ -392,7 +392,7 @@ namespace SuperMart_Pro.View.InventoryStaff
             labelActingAdmin.Text = "Acting Admin:";
 
             ActingAdmincomboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            ActingAdmincomboBox.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            ActingAdmincomboBox.Font = new System.Drawing.Font("Times New Roman", 9.5F);
             ActingAdmincomboBox.FormattingEnabled = true;
             ActingAdmincomboBox.Location = new System.Drawing.Point(118, 14);
             ActingAdmincomboBox.Name = "ActingAdmincomboBox";
@@ -400,7 +400,7 @@ namespace SuperMart_Pro.View.InventoryStaff
             ActingAdmincomboBox.TabIndex = 1;
 
             ActingAdminRolelabel.AutoSize = true;
-            ActingAdminRolelabel.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            ActingAdminRolelabel.Font = new System.Drawing.Font("Times New Roman", 9F, System.Drawing.FontStyle.Bold);
             ActingAdminRolelabel.ForeColor = System.Drawing.Color.FromArgb(24, 49, 83);
             ActingAdminRolelabel.Location = new System.Drawing.Point(420, 18);
             ActingAdminRolelabel.Name = "ActingAdminRolelabel";
@@ -412,7 +412,7 @@ namespace SuperMart_Pro.View.InventoryStaff
             Reloadbutton.BackColor = System.Drawing.Color.FromArgb(236, 240, 245);
             Reloadbutton.FlatAppearance.BorderSize = 0;
             Reloadbutton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            Reloadbutton.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            Reloadbutton.Font = new System.Drawing.Font("Times New Roman", 9F, System.Drawing.FontStyle.Bold);
             Reloadbutton.Location = new System.Drawing.Point(680, 12);
             Reloadbutton.Name = "Reloadbutton";
             Reloadbutton.Size = new System.Drawing.Size(96, 30);
@@ -435,7 +435,7 @@ namespace SuperMart_Pro.View.InventoryStaff
             Savebutton.BackColor = System.Drawing.Color.FromArgb(25, 135, 84);
             Savebutton.FlatAppearance.BorderSize = 0;
             Savebutton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            Savebutton.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            Savebutton.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Bold);
             Savebutton.ForeColor = System.Drawing.Color.White;
             Savebutton.Location = new System.Drawing.Point(14, 10);
             Savebutton.Name = "Savebutton";
@@ -447,7 +447,7 @@ namespace SuperMart_Pro.View.InventoryStaff
             Deletebutton.BackColor = System.Drawing.Color.FromArgb(220, 53, 69);
             Deletebutton.FlatAppearance.BorderSize = 0;
             Deletebutton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            Deletebutton.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            Deletebutton.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Bold);
             Deletebutton.ForeColor = System.Drawing.Color.White;
             Deletebutton.Location = new System.Drawing.Point(186, 10);
             Deletebutton.Name = "Deletebutton";
@@ -460,7 +460,7 @@ namespace SuperMart_Pro.View.InventoryStaff
             ClearSelectionbutton.BackColor = System.Drawing.Color.FromArgb(108, 117, 125);
             ClearSelectionbutton.FlatAppearance.BorderSize = 0;
             ClearSelectionbutton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            ClearSelectionbutton.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            ClearSelectionbutton.Font = new System.Drawing.Font("Times New Roman", 9.5F, System.Drawing.FontStyle.Bold);
             ClearSelectionbutton.ForeColor = System.Drawing.Color.White;
             ClearSelectionbutton.Location = new System.Drawing.Point(640, 10);
             ClearSelectionbutton.Name = "ClearSelectionbutton";
@@ -485,7 +485,7 @@ namespace SuperMart_Pro.View.InventoryStaff
             section1GroupBox.BackColor = System.Drawing.Color.White;
             section1GroupBox.Controls.Add(section1Table);
             section1GroupBox.Dock = System.Windows.Forms.DockStyle.Top;
-            section1GroupBox.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            section1GroupBox.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Bold);
             section1GroupBox.ForeColor = System.Drawing.Color.FromArgb(24, 49, 83);
             section1GroupBox.Location = new System.Drawing.Point(4, 8);
             section1GroupBox.Name = "section1GroupBox";
@@ -519,7 +519,7 @@ namespace SuperMart_Pro.View.InventoryStaff
             section1Table.Controls.Add(CreatedUpdatedlabel, 0, 4);
             section1Table.SetColumnSpan(CreatedUpdatedlabel, 4);
             section1Table.Dock = System.Windows.Forms.DockStyle.Fill;
-            section1Table.Font = new System.Drawing.Font("Segoe UI", 9.2F);
+            section1Table.Font = new System.Drawing.Font("Times New Roman", 9.2F);
             section1Table.Location = new System.Drawing.Point(12, 25);
             section1Table.Name = "section1Table";
             section1Table.RowCount = 5;
@@ -606,7 +606,7 @@ namespace SuperMart_Pro.View.InventoryStaff
             section3GroupBox.Controls.Add(section3Table);
             section3GroupBox.Controls.Add(Section3Restrictionlabel);
             section3GroupBox.Dock = System.Windows.Forms.DockStyle.Top;
-            section3GroupBox.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            section3GroupBox.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Bold);
             section3GroupBox.ForeColor = System.Drawing.Color.FromArgb(24, 49, 83);
             section3GroupBox.Location = new System.Drawing.Point(4, 248);
             section3GroupBox.Name = "section3GroupBox";
@@ -617,7 +617,7 @@ namespace SuperMart_Pro.View.InventoryStaff
             section3GroupBox.Text = "Section 3: HR, Warehouse Assignment, Limits && Inventory Permissions (SuperAdmin Only)";
 
             Section3Restrictionlabel.Dock = System.Windows.Forms.DockStyle.Top;
-            Section3Restrictionlabel.Font = new System.Drawing.Font("Segoe UI", 8.8F, System.Drawing.FontStyle.Italic);
+            Section3Restrictionlabel.Font = new System.Drawing.Font("Times New Roman", 8.8F, System.Drawing.FontStyle.Italic);
             Section3Restrictionlabel.ForeColor = System.Drawing.Color.FromArgb(180, 83, 9);
             Section3Restrictionlabel.Location = new System.Drawing.Point(12, 25);
             Section3Restrictionlabel.Name = "Section3Restrictionlabel";
@@ -673,7 +673,7 @@ namespace SuperMart_Pro.View.InventoryStaff
             section3Table.Controls.Add(NotestextBox, 1, 10);
             section3Table.SetColumnSpan(NotestextBox, 3);
             section3Table.Dock = System.Windows.Forms.DockStyle.Fill;
-            section3Table.Font = new System.Drawing.Font("Segoe UI", 9.2F);
+            section3Table.Font = new System.Drawing.Font("Times New Roman", 9.2F);
             section3Table.Location = new System.Drawing.Point(12, 47);
             section3Table.Name = "section3Table";
             section3Table.RowCount = 11;
@@ -900,7 +900,7 @@ namespace SuperMart_Pro.View.InventoryStaff
             section4GroupBox.BackColor = System.Drawing.Color.White;
             section4GroupBox.Controls.Add(section4Table);
             section4GroupBox.Dock = System.Windows.Forms.DockStyle.Top;
-            section4GroupBox.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            section4GroupBox.Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Bold);
             section4GroupBox.ForeColor = System.Drawing.Color.FromArgb(24, 49, 83);
             section4GroupBox.Location = new System.Drawing.Point(4, 868);
             section4GroupBox.Name = "section4GroupBox";
@@ -940,7 +940,7 @@ namespace SuperMart_Pro.View.InventoryStaff
             section4Table.Controls.Add(labelShiftEnd, 2, 5);
             section4Table.Controls.Add(ShiftEndTimedateTimePicker, 3, 5);
             section4Table.Dock = System.Windows.Forms.DockStyle.Fill;
-            section4Table.Font = new System.Drawing.Font("Segoe UI", 9.2F);
+            section4Table.Font = new System.Drawing.Font("Times New Roman", 9.2F);
             section4Table.Location = new System.Drawing.Point(12, 25);
             section4Table.Name = "section4Table";
             section4Table.RowCount = 6;
@@ -1060,6 +1060,7 @@ namespace SuperMart_Pro.View.InventoryStaff
             AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             ClientSize = new System.Drawing.Size(1360, 820);
             Controls.Add(mainSplitContainer);
+            Font = new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
             MinimumSize = new System.Drawing.Size(1080, 680);
             Name = "InventoryStaffManagerGUI";
             StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
