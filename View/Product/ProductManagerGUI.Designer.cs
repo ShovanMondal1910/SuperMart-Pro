@@ -17,6 +17,22 @@
 
         private void InitializeComponent()
         {
+            System.Windows.Forms.DataGridViewCellStyle pmHeaderStyle = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle pmRowStyle = new System.Windows.Forms.DataGridViewCellStyle();
+
+            pmHeaderStyle.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            pmHeaderStyle.BackColor = System.Drawing.Color.FromArgb(24, 49, 83);
+            pmHeaderStyle.Font = new System.Drawing.Font("Times New Roman", 9F, System.Drawing.FontStyle.Bold);
+            pmHeaderStyle.ForeColor = System.Drawing.Color.White;
+            pmHeaderStyle.Padding = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            pmHeaderStyle.SelectionBackColor = System.Drawing.Color.FromArgb(24, 49, 83);
+            pmHeaderStyle.SelectionForeColor = System.Drawing.Color.White;
+
+            pmRowStyle.BackColor = System.Drawing.Color.White;
+            pmRowStyle.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            pmRowStyle.SelectionBackColor = System.Drawing.Color.FromArgb(219, 234, 254);
+            pmRowStyle.SelectionForeColor = System.Drawing.Color.FromArgb(24, 49, 83);
+
             mainSplitContainer = new System.Windows.Forms.SplitContainer();
             leftPanel = new System.Windows.Forms.Panel();
             ProductDataGridView = new System.Windows.Forms.DataGridView();
@@ -39,6 +55,7 @@
 
             rightPanel = new System.Windows.Forms.Panel();
             rightTopBar = new System.Windows.Forms.Panel();
+            rightTopBarTable = new System.Windows.Forms.TableLayoutPanel();
             SelectedProductTitlelabel = new System.Windows.Forms.Label();
             CategoryBrandbutton = new System.Windows.Forms.Button();
             Reloadbutton = new System.Windows.Forms.Button();
@@ -192,6 +209,7 @@
             leftHeaderPanel.SuspendLayout();
             rightPanel.SuspendLayout();
             rightTopBar.SuspendLayout();
+            rightTopBarTable.SuspendLayout();
             detailsTabControl.SuspendLayout();
             tabProfile.SuspendLayout();
             profileActionFooter.SuspendLayout();
@@ -320,42 +338,52 @@
             ProductDataGridView.AllowUserToAddRows = false;
             ProductDataGridView.AllowUserToDeleteRows = false;
             ProductDataGridView.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            ProductDataGridView.BackgroundColor = System.Drawing.Color.FromArgb(248, 250, 252);
+            ProductDataGridView.BackgroundColor = System.Drawing.Color.White;
+            ProductDataGridView.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            ProductDataGridView.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal;
+            ProductDataGridView.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
+            ProductDataGridView.ColumnHeadersDefaultCellStyle = pmHeaderStyle;
+            ProductDataGridView.ColumnHeadersHeight = 32;
+            ProductDataGridView.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             ProductDataGridView.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
                 colProductID, colSKU, colBarcode, colProductName, colUnit, colPrice, colActive
             });
+            ProductDataGridView.DefaultCellStyle = pmRowStyle;
             ProductDataGridView.Dock = System.Windows.Forms.DockStyle.Fill;
+            ProductDataGridView.EnableHeadersVisualStyles = false;
+            ProductDataGridView.GridColor = System.Drawing.Color.FromArgb(229, 234, 240);
             ProductDataGridView.MultiSelect = false;
             ProductDataGridView.ReadOnly = true;
             ProductDataGridView.RowHeadersVisible = false;
+            ProductDataGridView.RowTemplate.Height = 28;
             ProductDataGridView.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
 
             colProductID.DataPropertyName = "ProductID";
-            colProductID.FillWeight = 80F;
+            colProductID.FillWeight = 82F;
             colProductID.HeaderText = "Product ID";
             colProductID.ReadOnly = true;
             colSKU.DataPropertyName = "SKU";
-            colSKU.FillWeight = 85F;
+            colSKU.FillWeight = 82F;
             colSKU.HeaderText = "SKU";
             colSKU.ReadOnly = true;
             colBarcode.DataPropertyName = "Barcode";
-            colBarcode.FillWeight = 90F;
+            colBarcode.FillWeight = 84F;
             colBarcode.HeaderText = "Barcode";
             colBarcode.ReadOnly = true;
             colProductName.DataPropertyName = "ProductName";
-            colProductName.FillWeight = 140F;
+            colProductName.FillWeight = 128F;
             colProductName.HeaderText = "Product Name";
             colProductName.ReadOnly = true;
             colUnit.DataPropertyName = "BaseUnit";
-            colUnit.FillWeight = 45F;
+            colUnit.FillWeight = 46F;
             colUnit.HeaderText = "Unit";
             colUnit.ReadOnly = true;
             colPrice.DataPropertyName = "SellingPrice";
-            colPrice.FillWeight = 65F;
+            colPrice.FillWeight = 64F;
             colPrice.HeaderText = "Price";
             colPrice.ReadOnly = true;
             colActive.DataPropertyName = "IsActive";
-            colActive.FillWeight = 48F;
+            colActive.FillWeight = 64F;
             colActive.HeaderText = "Active";
             colActive.ReadOnly = true;
 
@@ -368,36 +396,51 @@
 
             rightTopBar.BackColor = System.Drawing.Color.White;
             rightTopBar.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            rightTopBar.Controls.Add(Reloadbutton);
-            rightTopBar.Controls.Add(CategoryBrandbutton);
-            rightTopBar.Controls.Add(SelectedProductTitlelabel);
+            rightTopBar.Controls.Add(rightTopBarTable);
             rightTopBar.Dock = System.Windows.Forms.DockStyle.Top;
+            rightTopBar.Name = "rightTopBar";
+            rightTopBar.Padding = new System.Windows.Forms.Padding(10, 8, 10, 8);
             rightTopBar.Size = new System.Drawing.Size(810, 52);
 
-            SelectedProductTitlelabel.AutoSize = true;
+            rightTopBarTable.ColumnCount = 3;
+            rightTopBarTable.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            rightTopBarTable.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 174F));
+            rightTopBarTable.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 96F));
+            rightTopBarTable.Controls.Add(SelectedProductTitlelabel, 0, 0);
+            rightTopBarTable.Controls.Add(CategoryBrandbutton, 1, 0);
+            rightTopBarTable.Controls.Add(Reloadbutton, 2, 0);
+            rightTopBarTable.Dock = System.Windows.Forms.DockStyle.Fill;
+            rightTopBarTable.Name = "rightTopBarTable";
+            rightTopBarTable.RowCount = 1;
+            rightTopBarTable.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+
+            SelectedProductTitlelabel.AutoEllipsis = true;
+            SelectedProductTitlelabel.Dock = System.Windows.Forms.DockStyle.Fill;
             SelectedProductTitlelabel.Font = new System.Drawing.Font("Times New Roman", 11F, System.Drawing.FontStyle.Bold);
             SelectedProductTitlelabel.ForeColor = System.Drawing.Color.FromArgb(24, 49, 83);
-            SelectedProductTitlelabel.Location = new System.Drawing.Point(12, 15);
+            SelectedProductTitlelabel.Margin = new System.Windows.Forms.Padding(0, 0, 8, 0);
+            SelectedProductTitlelabel.Name = "SelectedProductTitlelabel";
             SelectedProductTitlelabel.Text = "Select a Product from the catalog";
+            SelectedProductTitlelabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
 
-            CategoryBrandbutton.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             CategoryBrandbutton.BackColor = System.Drawing.Color.FromArgb(24, 49, 83);
+            CategoryBrandbutton.Dock = System.Windows.Forms.DockStyle.Fill;
             CategoryBrandbutton.FlatAppearance.BorderSize = 0;
             CategoryBrandbutton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             CategoryBrandbutton.Font = new System.Drawing.Font("Times New Roman", 9F, System.Drawing.FontStyle.Bold);
             CategoryBrandbutton.ForeColor = System.Drawing.Color.White;
-            CategoryBrandbutton.Location = new System.Drawing.Point(524, 10);
-            CategoryBrandbutton.Size = new System.Drawing.Size(172, 32);
+            CategoryBrandbutton.Margin = new System.Windows.Forms.Padding(0, 1, 8, 1);
+            CategoryBrandbutton.Name = "CategoryBrandbutton";
             CategoryBrandbutton.Text = "Categories && Brands";
             CategoryBrandbutton.UseVisualStyleBackColor = false;
 
-            Reloadbutton.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             Reloadbutton.BackColor = System.Drawing.Color.FromArgb(236, 240, 245);
+            Reloadbutton.Dock = System.Windows.Forms.DockStyle.Fill;
             Reloadbutton.FlatAppearance.BorderSize = 0;
             Reloadbutton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             Reloadbutton.Font = new System.Drawing.Font("Times New Roman", 9F, System.Drawing.FontStyle.Bold);
-            Reloadbutton.Location = new System.Drawing.Point(704, 10);
-            Reloadbutton.Size = new System.Drawing.Size(92, 32);
+            Reloadbutton.Margin = new System.Windows.Forms.Padding(0, 1, 0, 1);
+            Reloadbutton.Name = "Reloadbutton";
             Reloadbutton.Text = "Refresh";
             Reloadbutton.UseVisualStyleBackColor = false;
 
@@ -971,18 +1014,42 @@
             BranchInventoryDataGridView.AllowUserToAddRows = false;
             BranchInventoryDataGridView.AllowUserToDeleteRows = false;
             BranchInventoryDataGridView.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            BranchInventoryDataGridView.BackgroundColor = System.Drawing.Color.White;
+            BranchInventoryDataGridView.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            BranchInventoryDataGridView.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal;
+            BranchInventoryDataGridView.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
+            BranchInventoryDataGridView.ColumnHeadersDefaultCellStyle = pmHeaderStyle;
+            BranchInventoryDataGridView.ColumnHeadersHeight = 30;
+            BranchInventoryDataGridView.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            BranchInventoryDataGridView.DefaultCellStyle = pmRowStyle;
             BranchInventoryDataGridView.Dock = System.Windows.Forms.DockStyle.Top;
+            BranchInventoryDataGridView.EnableHeadersVisualStyles = false;
+            BranchInventoryDataGridView.GridColor = System.Drawing.Color.FromArgb(229, 234, 240);
             BranchInventoryDataGridView.Height = 140;
             BranchInventoryDataGridView.ReadOnly = true;
             BranchInventoryDataGridView.RowHeadersVisible = false;
+            BranchInventoryDataGridView.RowTemplate.Height = 28;
+            BranchInventoryDataGridView.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
 
             BatchesDataGridView.AllowUserToAddRows = false;
             BatchesDataGridView.AllowUserToDeleteRows = false;
             BatchesDataGridView.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            BatchesDataGridView.BackgroundColor = System.Drawing.Color.White;
+            BatchesDataGridView.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            BatchesDataGridView.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal;
+            BatchesDataGridView.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
+            BatchesDataGridView.ColumnHeadersDefaultCellStyle = pmHeaderStyle;
+            BatchesDataGridView.ColumnHeadersHeight = 30;
+            BatchesDataGridView.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            BatchesDataGridView.DefaultCellStyle = pmRowStyle;
             BatchesDataGridView.Dock = System.Windows.Forms.DockStyle.Top;
+            BatchesDataGridView.EnableHeadersVisualStyles = false;
+            BatchesDataGridView.GridColor = System.Drawing.Color.FromArgb(229, 234, 240);
             BatchesDataGridView.Height = 170;
             BatchesDataGridView.ReadOnly = true;
             BatchesDataGridView.RowHeadersVisible = false;
+            BatchesDataGridView.RowTemplate.Height = 28;
+            BatchesDataGridView.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
 
             // Tab 3: Barcodes & Ledger
             tabBarcodesLedger.BackColor = System.Drawing.Color.FromArgb(245, 247, 250);
@@ -1036,17 +1103,30 @@
             PackPriceOverridenumericUpDown.Maximum = new decimal(new int[] { 10000000, 0, 0, 0 });
             PackPriceOverridenumericUpDown.Size = new System.Drawing.Size(86, 23);
 
+            AddBarcodebutton.BackColor = System.Drawing.Color.FromArgb(24, 49, 83);
+            AddBarcodebutton.FlatAppearance.BorderSize = 0;
+            AddBarcodebutton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            AddBarcodebutton.Font = new System.Drawing.Font("Times New Roman", 9F, System.Drawing.FontStyle.Bold);
+            AddBarcodebutton.ForeColor = System.Drawing.Color.White;
             AddBarcodebutton.Location = new System.Drawing.Point(502, 6);
             AddBarcodebutton.Size = new System.Drawing.Size(68, 28);
             AddBarcodebutton.Text = "+ Add";
+            AddBarcodebutton.UseVisualStyleBackColor = false;
 
+            RemoveBarcodebutton.BackColor = System.Drawing.Color.FromArgb(220, 53, 69);
+            RemoveBarcodebutton.FlatAppearance.BorderSize = 0;
+            RemoveBarcodebutton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            RemoveBarcodebutton.Font = new System.Drawing.Font("Times New Roman", 9F, System.Drawing.FontStyle.Bold);
+            RemoveBarcodebutton.ForeColor = System.Drawing.Color.White;
             RemoveBarcodebutton.Location = new System.Drawing.Point(576, 6);
             RemoveBarcodebutton.Size = new System.Drawing.Size(78, 28);
             RemoveBarcodebutton.Text = "Remove";
+            RemoveBarcodebutton.UseVisualStyleBackColor = false;
 
             SaveBarcodesbutton.BackColor = System.Drawing.Color.FromArgb(25, 135, 84);
             SaveBarcodesbutton.FlatAppearance.BorderSize = 0;
             SaveBarcodesbutton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            SaveBarcodesbutton.Font = new System.Drawing.Font("Times New Roman", 9F, System.Drawing.FontStyle.Bold);
             SaveBarcodesbutton.ForeColor = System.Drawing.Color.White;
             SaveBarcodesbutton.Location = new System.Drawing.Point(660, 6);
             SaveBarcodesbutton.Size = new System.Drawing.Size(102, 28);
@@ -1056,9 +1136,20 @@
             BarcodesDataGridView.AllowUserToAddRows = false;
             BarcodesDataGridView.AllowUserToDeleteRows = false;
             BarcodesDataGridView.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            BarcodesDataGridView.BackgroundColor = System.Drawing.Color.White;
+            BarcodesDataGridView.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            BarcodesDataGridView.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal;
+            BarcodesDataGridView.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
+            BarcodesDataGridView.ColumnHeadersDefaultCellStyle = pmHeaderStyle;
+            BarcodesDataGridView.ColumnHeadersHeight = 30;
+            BarcodesDataGridView.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            BarcodesDataGridView.DefaultCellStyle = pmRowStyle;
             BarcodesDataGridView.Dock = System.Windows.Forms.DockStyle.Fill;
+            BarcodesDataGridView.EnableHeadersVisualStyles = false;
+            BarcodesDataGridView.GridColor = System.Drawing.Color.FromArgb(229, 234, 240);
             BarcodesDataGridView.ReadOnly = true;
             BarcodesDataGridView.RowHeadersVisible = false;
+            BarcodesDataGridView.RowTemplate.Height = 28;
             BarcodesDataGridView.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
 
             ledgerGroup.BackColor = System.Drawing.Color.White;
@@ -1071,9 +1162,21 @@
             MovementsDataGridView.AllowUserToAddRows = false;
             MovementsDataGridView.AllowUserToDeleteRows = false;
             MovementsDataGridView.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            MovementsDataGridView.BackgroundColor = System.Drawing.Color.White;
+            MovementsDataGridView.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            MovementsDataGridView.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal;
+            MovementsDataGridView.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
+            MovementsDataGridView.ColumnHeadersDefaultCellStyle = pmHeaderStyle;
+            MovementsDataGridView.ColumnHeadersHeight = 30;
+            MovementsDataGridView.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            MovementsDataGridView.DefaultCellStyle = pmRowStyle;
             MovementsDataGridView.Dock = System.Windows.Forms.DockStyle.Fill;
+            MovementsDataGridView.EnableHeadersVisualStyles = false;
+            MovementsDataGridView.GridColor = System.Drawing.Color.FromArgb(229, 234, 240);
             MovementsDataGridView.ReadOnly = true;
             MovementsDataGridView.RowHeadersVisible = false;
+            MovementsDataGridView.RowTemplate.Height = 28;
+            MovementsDataGridView.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
 
             // ProductManagerGUI
             AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
@@ -1098,7 +1201,7 @@
             leftHeaderPanel.PerformLayout();
             rightPanel.ResumeLayout(false);
             rightTopBar.ResumeLayout(false);
-            rightTopBar.PerformLayout();
+            rightTopBarTable.ResumeLayout(false);
             detailsTabControl.ResumeLayout(false);
             tabProfile.ResumeLayout(false);
             profileActionFooter.ResumeLayout(false);
@@ -1171,6 +1274,7 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn colActive;
         private System.Windows.Forms.Panel rightPanel;
         private System.Windows.Forms.Panel rightTopBar;
+        private System.Windows.Forms.TableLayoutPanel rightTopBarTable;
         private System.Windows.Forms.Label SelectedProductTitlelabel;
         private System.Windows.Forms.Button CategoryBrandbutton;
         private System.Windows.Forms.Button Reloadbutton;

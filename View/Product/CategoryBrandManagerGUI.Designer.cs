@@ -1,4 +1,4 @@
-﻿namespace SuperMart_Pro.View.Product
+namespace SuperMart_Pro.View.Product
 {
     partial class CategoryBrandManagerGUI
     {
@@ -290,6 +290,8 @@
             dataGridViewCellStyle6.Font = new Font("Times New Roman", 9.2F, FontStyle.Bold);
             dataGridViewCellStyle6.ForeColor = Color.White;
             dataGridViewCellStyle6.Padding = new Padding(6, 4, 6, 4);
+            dataGridViewCellStyle6.SelectionBackColor = Color.FromArgb(24, 49, 83);
+            dataGridViewCellStyle6.SelectionForeColor = Color.White;
             dataGridViewCellStyle6.WrapMode = DataGridViewTriState.False;
             CategoryDataGridView.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle6;
             CategoryDataGridView.ColumnHeadersHeight = 34;
@@ -336,7 +338,7 @@
             // colCatName
             // 
             colCatName.DataPropertyName = "CategoryName";
-            colCatName.FillWeight = 135F;
+            colCatName.FillWeight = 122F;
             colCatName.HeaderText = "Category Name";
             colCatName.Name = "colCatName";
             colCatName.ReadOnly = true;
@@ -344,7 +346,7 @@
             // colCatVat
             // 
             colCatVat.DataPropertyName = "DefaultVatPercent";
-            colCatVat.FillWeight = 55F;
+            colCatVat.FillWeight = 66F;
             colCatVat.HeaderText = "VAT %";
             colCatVat.Name = "colCatVat";
             colCatVat.ReadOnly = true;
@@ -352,7 +354,7 @@
             // colCatStorage
             // 
             colCatStorage.DataPropertyName = "DefaultStorageType";
-            colCatStorage.FillWeight = 85F;
+            colCatStorage.FillWeight = 84F;
             colCatStorage.HeaderText = "Storage";
             colCatStorage.Name = "colCatStorage";
             colCatStorage.ReadOnly = true;
@@ -360,7 +362,7 @@
             // colCatActive
             // 
             colCatActive.DataPropertyName = "IsActive";
-            colCatActive.FillWeight = 50F;
+            colCatActive.FillWeight = 64F;
             colCatActive.HeaderText = "Active";
             colCatActive.Name = "colCatActive";
             colCatActive.ReadOnly = true;
@@ -1000,7 +1002,7 @@
             // colBrandActive
             // 
             colBrandActive.DataPropertyName = "IsActive";
-            colBrandActive.FillWeight = 50F;
+            colBrandActive.FillWeight = 66F;
             colBrandActive.HeaderText = "Active";
             colBrandActive.Name = "colBrandActive";
             colBrandActive.ReadOnly = true;

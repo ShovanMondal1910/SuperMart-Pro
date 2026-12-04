@@ -712,5 +712,370 @@ namespace SuperMart_Pro.Controllers
             cmd.Parameters.AddWithValue("@Notes", UserController.DbNullIfWhiteSpace(m.Notes));
             cmd.ExecuteNonQuery();
         }
+
+        public static List<BranchStockViewRow> GetBranchStockReport(string? branchID = null, string? keyword = null, bool lowStockOnly = false)
+        {
+            var list = new List<BranchStockViewRow>();
+            EnsureTablesCreated();
+
+            try
+            {
+                using var conn = Connection.GetConnection();
+                conn.Open();
+
+                var filters = new List<string>();
+                if (!string.IsNullOrWhiteSpace(branchID))
+                    filters.Add(@"LOWER(bi.""BranchID"") = LOWER(@bid)");
+                if (!string.IsNullOrWhiteSpace(keyword))
+                {
+                    filters.Add(@"(p.""ProductID"" ILIKE @kw OR p.""SKU"" ILIKE @kw OR COALESCE(p.""Barcode"", '') ILIKE @kw OR p.""ProductName"" ILIKE @kw OR COALESCE(c.""CategoryName"", '') ILIKE @kw OR COALESCE(bi.""AisleLocation"", '') ILIKE @kw OR COALESCE(bi.""BinCode"", '') ILIKE @kw)");
+                }
+                if (lowStockOnly)
+                {
+                    filters.Add(@"COALESCE(bi.""BranchReorderLevel"", p.""ReorderLevel"") > 0 AND GREATEST(0.000, bi.""StockQuantity"" - bi.""ReservedQuantity"") <= COALESCE(bi.""BranchReorderLevel"", p.""ReorderLevel"")");
+                }
+
+                string where = filters.Count > 0 ? $"WHERE {string.Join(" AND ", filters)}" : string.Empty;
+                string query = $@"
+                    SELECT bi.""BranchInventoryID"", bi.""BranchID"", COALESCE(br.""BranchName"", bi.""BranchID""),
+                           p.""ProductID"", p.""SKU"", COALESCE(p.""Barcode"", ''), p.""ProductName"",
+                           COALESCE(c.""CategoryName"", ''), p.""BaseUnit"", p.""StorageType"",
+                           bi.""StockQuantity"", bi.""ReservedQuantity"",
+                           GREATEST(0.000, bi.""StockQuantity"" - bi.""ReservedQuantity"") AS ""AvailableForSaleQuantity"",
+                           bi.""DamagedQuantity"",
+                           COALESCE(bi.""BranchReorderLevel"", p.""ReorderLevel"") AS ""EffectiveReorderLevel"",
+                           COALESCE(bi.""BranchSellingPriceOverride"", p.""SellingPrice"") AS ""EffectiveSellingPrice"",
+                           p.""AverageCostPrice"",
+                           ROUND(bi.""StockQuantity"" * p.""AverageCostPrice"", 2) AS ""StockCostValue"",
+                           COALESCE(bi.""AisleLocation"", ''), COALESCE(bi.""BinCode"", ''), bi.""IsAvailableInBranch""
+                    FROM ""BranchProductInventory"" bi
+                    INNER JOIN ""Products"" p ON p.""ProductID"" = bi.""ProductID""
+                    LEFT JOIN ""Branches"" br ON br.""BranchID"" = bi.""BranchID""
+                    LEFT JOIN ""Categories"" c ON c.""CategoryID"" = p.""CategoryID""
+                    {where}
+                    ORDER BY
+                        (CASE WHEN COALESCE(bi.""BranchReorderLevel"", p.""ReorderLevel"") > 0 AND GREATEST(0.000, bi.""StockQuantity"" - bi.""ReservedQuantity"") <= COALESCE(bi.""BranchReorderLevel"", p.""ReorderLevel"") THEN 0 ELSE 1 END) ASC,
+                        br.""BranchName"" ASC,
+                        p.""ProductName"" ASC;";
+
+                using var cmd = new NpgsqlCommand(query, conn);
+                if (!string.IsNullOrWhiteSpace(branchID)) cmd.Parameters.AddWithValue("@bid", branchID.Trim());
+                if (!string.IsNullOrWhiteSpace(keyword)) cmd.Parameters.AddWithValue("@kw", $"%{keyword.Trim()}%");
+
+                using var r = cmd.ExecuteReader();
+                while (r.Read())
+                {
+                    decimal avail = r.GetDecimal(12);
+                    decimal reorder = r.GetDecimal(14);
+                    list.Add(new BranchStockViewRow
+                    {
+                        BranchInventoryID = r.GetString(0),
+                        BranchID = r.GetString(1),
+                        BranchName = r.GetString(2),
+                        ProductID = r.GetString(3),
+                        SKU = r.GetString(4),
+                        Barcode = r.GetString(5),
+                        ProductName = r.GetString(6),
+                        CategoryName = r.GetString(7),
+                        BaseUnit = r.GetString(8),
+                        StorageType = r.GetString(9),
+                        StockQuantity = r.GetDecimal(10),
+                        ReservedQuantity = r.GetDecimal(11),
+                        AvailableForSaleQuantity = avail,
+                        DamagedQuantity = r.GetDecimal(13),
+                        EffectiveReorderLevel = reorder,
+                        EffectiveSellingPrice = r.GetDecimal(15),
+                        AverageCostPrice = r.GetDecimal(16),
+                        StockCostValue = r.GetDecimal(17),
+                        AisleLocation = r.GetString(18),
+                        BinCode = r.GetString(19),
+                        IsAvailableInBranch = r.GetBoolean(20),
+                        IsLowStock = reorder > 0m && avail <= reorder
+                    });
+                }
+            }
+            catch
+            {
+            }
+
+            return list;
+        }
+
+        public static List<BatchAlertViewRow> GetBatchAlerts(string? branchID = null, int? expiringWithinDays = null, string? keyword = null, bool activeOnly = false)
+        {
+            var list = new List<BatchAlertViewRow>();
+            EnsureTablesCreated();
+
+            try
+            {
+                using var conn = Connection.GetConnection();
+                conn.Open();
+
+                var filters = new List<string>();
+                if (!string.IsNullOrWhiteSpace(branchID))
+                    filters.Add(@"LOWER(pb.""BranchID"") = LOWER(@bid)");
+                if (activeOnly)
+                    filters.Add(@"pb.""BatchStatus"" = 'Active' AND pb.""QuantityRemaining"" > 0");
+                if (expiringWithinDays.HasValue)
+                    filters.Add(@"pb.""ExpiryDate"" IS NOT NULL AND pb.""ExpiryDate"" <= (CURRENT_DATE + @days * INTERVAL '1 day')");
+                if (!string.IsNullOrWhiteSpace(keyword))
+                    filters.Add(@"(pb.""BatchID"" ILIKE @kw OR pb.""BatchNumber"" ILIKE @kw OR p.""ProductID"" ILIKE @kw OR p.""SKU"" ILIKE @kw OR p.""ProductName"" ILIKE @kw OR COALESCE(pb.""AssignedWarehouseCode"", '') ILIKE @kw)");
+
+                string where = filters.Count > 0 ? $"WHERE {string.Join(" AND ", filters)}" : string.Empty;
+                string query = $@"
+                    SELECT pb.""BatchID"", pb.""BranchID"", COALESCE(br.""BranchName"", pb.""BranchID""),
+                           pb.""ProductID"", p.""SKU"", p.""ProductName"",
+                           COALESCE(pb.""AssignedWarehouseCode"", ''), pb.""BatchNumber"",
+                           COALESCE(pb.""PurchaseOrderReference"", ''), pb.""ManufactureDate"", pb.""ExpiryDate"",
+                           pb.""InitialQuantity"", pb.""QuantityRemaining"", pb.""UnitCostPrice"", pb.""BatchStatus""
+                    FROM ""ProductBatches"" pb
+                    INNER JOIN ""Products"" p ON p.""ProductID"" = pb.""ProductID""
+                    LEFT JOIN ""Branches"" br ON br.""BranchID"" = pb.""BranchID""
+                    {where}
+                    ORDER BY pb.""ExpiryDate"" ASC NULLS LAST, pb.""ReceivedAt"" DESC;";
+
+                using var cmd = new NpgsqlCommand(query, conn);
+                if (!string.IsNullOrWhiteSpace(branchID)) cmd.Parameters.AddWithValue("@bid", branchID.Trim());
+                if (expiringWithinDays.HasValue) cmd.Parameters.AddWithValue("@days", expiringWithinDays.Value);
+                if (!string.IsNullOrWhiteSpace(keyword)) cmd.Parameters.AddWithValue("@kw", $"%{keyword.Trim()}%");
+
+                using var r = cmd.ExecuteReader();
+                while (r.Read())
+                {
+                    DateTime? exp = r.IsDBNull(10) ? null : r.GetDateTime(10);
+                    int? daysLeft = exp.HasValue ? (exp.Value.Date - DateTime.Today).Days : null;
+                    list.Add(new BatchAlertViewRow
+                    {
+                        BatchID = r.GetString(0),
+                        BranchID = r.GetString(1),
+                        BranchName = r.GetString(2),
+                        ProductID = r.GetString(3),
+                        SKU = r.GetString(4),
+                        ProductName = r.GetString(5),
+                        AssignedWarehouseCode = r.GetString(6),
+                        BatchNumber = r.GetString(7),
+                        PurchaseOrderReference = r.GetString(8),
+                        ManufactureDate = r.IsDBNull(9) ? null : r.GetDateTime(9),
+                        ExpiryDate = exp,
+                        DaysUntilExpiry = daysLeft,
+                        InitialQuantity = r.GetDecimal(11),
+                        QuantityRemaining = r.GetDecimal(12),
+                        UnitCostPrice = r.GetDecimal(13),
+                        BatchStatus = r.GetString(14)
+                    });
+                }
+            }
+            catch
+            {
+            }
+
+            return list;
+        }
+
+        public static bool UpdateBatchStatus(string batchID, string newStatus, string updatedBy, out string errorMessage)
+        {
+            errorMessage = string.Empty;
+            if (string.IsNullOrWhiteSpace(batchID))
+            {
+                errorMessage = "Batch ID is required.";
+                return false;
+            }
+
+            string[] allowed = { "Active", "Quarantined", "Expired", "Depleted", "Recalled" };
+            string? canonical = allowed.FirstOrDefault(s => string.Equals(s, newStatus?.Trim(), StringComparison.OrdinalIgnoreCase));
+            if (canonical == null)
+            {
+                errorMessage = "Invalid Batch Status.";
+                return false;
+            }
+
+            EnsureTablesCreated();
+            try
+            {
+                using var conn = Connection.GetConnection();
+                conn.Open();
+                const string sql = @"
+                    UPDATE ""ProductBatches""
+                    SET ""BatchStatus"" = @status,
+                        ""UpdatedBy"" = @actor,
+                        ""UpdatedAt"" = CURRENT_TIMESTAMP
+                    WHERE LOWER(""BatchID"") = LOWER(@id);";
+                using var cmd = new NpgsqlCommand(sql, conn);
+                cmd.Parameters.AddWithValue("@status", canonical);
+                cmd.Parameters.AddWithValue("@actor", string.IsNullOrWhiteSpace(updatedBy) ? "System" : updatedBy.Trim());
+                cmd.Parameters.AddWithValue("@id", batchID.Trim());
+                int rows = cmd.ExecuteNonQuery();
+                if (rows <= 0)
+                {
+                    errorMessage = "Batch not found.";
+                    return false;
+                }
+                return true;
+            }
+            catch (Exception ex)
+            {
+                errorMessage = ex.Message;
+                return false;
+            }
+        }
+
+        public static List<StockAuditLedgerRow> GetAuditLedger(
+            string? branchID = null,
+            string? movementType = null,
+            DateTime? fromDate = null,
+            DateTime? toDate = null,
+            string? keyword = null,
+            int limit = 500)
+        {
+            var list = new List<StockAuditLedgerRow>();
+            EnsureTablesCreated();
+
+            try
+            {
+                using var conn = Connection.GetConnection();
+                conn.Open();
+
+                var filters = new List<string>();
+                if (!string.IsNullOrWhiteSpace(branchID))
+                    filters.Add(@"LOWER(m.""BranchID"") = LOWER(@bid)");
+                if (!string.IsNullOrWhiteSpace(movementType))
+                    filters.Add(@"LOWER(m.""MovementType"") = LOWER(@mtype)");
+                if (fromDate.HasValue)
+                    filters.Add(@"m.""MovementAt"" >= @fromDt");
+                if (toDate.HasValue)
+                    filters.Add(@"m.""MovementAt"" < @toDt");
+                if (!string.IsNullOrWhiteSpace(keyword))
+                {
+                    filters.Add(@"(m.""MovementID"" ILIKE @kw OR p.""ProductID"" ILIKE @kw OR p.""SKU"" ILIKE @kw OR p.""ProductName"" ILIKE @kw OR COALESCE(m.""ReferenceNumber"", '') ILIKE @kw OR COALESCE(m.""Reason"", '') ILIKE @kw OR COALESCE(m.""PerformedByUserID"", '') ILIKE @kw OR COALESCE(u.""FullName"", '') ILIKE @kw)");
+                }
+
+                string where = filters.Count > 0 ? $"WHERE {string.Join(" AND ", filters)}" : string.Empty;
+                string query = $@"
+                    SELECT m.""MovementID"", m.""MovementAt"", m.""BranchID"", COALESCE(br.""BranchName"", m.""BranchID""),
+                           m.""ProductID"", p.""SKU"", p.""ProductName"", COALESCE(m.""BatchID"", ''),
+                           m.""MovementType"", m.""QuantityDelta"", m.""BalanceBefore"", m.""BalanceAfter"",
+                           m.""UnitCostPrice"", m.""TotalValueDelta"", COALESCE(m.""ReferenceNumber"", ''),
+                           COALESCE(m.""Reason"", ''), COALESCE(m.""PerformedByUserID"", ''),
+                           COALESCE(u.""FullName"", ''), COALESCE(m.""ApprovedByUserID"", ''), COALESCE(m.""Notes"", '')
+                    FROM ""StockMovements"" m
+                    INNER JOIN ""Products"" p ON p.""ProductID"" = m.""ProductID""
+                    LEFT JOIN ""Branches"" br ON br.""BranchID"" = m.""BranchID""
+                    LEFT JOIN ""Users"" u ON LOWER(u.""UserID"") = LOWER(m.""PerformedByUserID"")
+                    {where}
+                    ORDER BY m.""MovementAt"" DESC, m.""MovementID"" DESC
+                    LIMIT @lim;";
+
+                using var cmd = new NpgsqlCommand(query, conn);
+                if (!string.IsNullOrWhiteSpace(branchID)) cmd.Parameters.AddWithValue("@bid", branchID.Trim());
+                if (!string.IsNullOrWhiteSpace(movementType)) cmd.Parameters.AddWithValue("@mtype", movementType.Trim());
+                if (fromDate.HasValue) cmd.Parameters.AddWithValue("@fromDt", fromDate.Value.Date);
+                if (toDate.HasValue) cmd.Parameters.AddWithValue("@toDt", toDate.Value.Date.AddDays(1));
+                if (!string.IsNullOrWhiteSpace(keyword)) cmd.Parameters.AddWithValue("@kw", $"%{keyword.Trim()}%");
+                cmd.Parameters.AddWithValue("@lim", Math.Clamp(limit, 1, 2000));
+
+                using var r = cmd.ExecuteReader();
+                while (r.Read())
+                {
+                    list.Add(new StockAuditLedgerRow
+                    {
+                        MovementID = r.GetString(0),
+                        MovementAt = r.GetDateTime(1),
+                        BranchID = r.GetString(2),
+                        BranchName = r.GetString(3),
+                        ProductID = r.GetString(4),
+                        SKU = r.GetString(5),
+                        ProductName = r.GetString(6),
+                        BatchID = r.GetString(7),
+                        MovementType = r.GetString(8),
+                        QuantityDelta = r.GetDecimal(9),
+                        BalanceBefore = r.GetDecimal(10),
+                        BalanceAfter = r.GetDecimal(11),
+                        UnitCostPrice = r.GetDecimal(12),
+                        TotalValueDelta = r.GetDecimal(13),
+                        ReferenceNumber = r.GetString(14),
+                        Reason = r.GetString(15),
+                        PerformedByUserID = r.GetString(16),
+                        PerformedByName = r.GetString(17),
+                        ApprovedByUserID = r.GetString(18),
+                        Notes = r.GetString(19)
+                    });
+                }
+            }
+            catch
+            {
+            }
+
+            return list;
+        }
+    }
+
+    public sealed class BranchStockViewRow
+    {
+        public string BranchInventoryID { get; init; } = string.Empty;
+        public string BranchID { get; init; } = string.Empty;
+        public string BranchName { get; init; } = string.Empty;
+        public string ProductID { get; init; } = string.Empty;
+        public string SKU { get; init; } = string.Empty;
+        public string Barcode { get; init; } = string.Empty;
+        public string ProductName { get; init; } = string.Empty;
+        public string CategoryName { get; init; } = string.Empty;
+        public string BaseUnit { get; init; } = string.Empty;
+        public string StorageType { get; init; } = string.Empty;
+        public decimal StockQuantity { get; init; }
+        public decimal ReservedQuantity { get; init; }
+        public decimal AvailableForSaleQuantity { get; init; }
+        public decimal DamagedQuantity { get; init; }
+        public decimal EffectiveReorderLevel { get; init; }
+        public decimal EffectiveSellingPrice { get; init; }
+        public decimal AverageCostPrice { get; init; }
+        public decimal StockCostValue { get; init; }
+        public string AisleLocation { get; init; } = string.Empty;
+        public string BinCode { get; init; } = string.Empty;
+        public bool IsAvailableInBranch { get; init; }
+        public bool IsLowStock { get; init; }
+    }
+
+    public sealed class BatchAlertViewRow
+    {
+        public string BatchID { get; init; } = string.Empty;
+        public string BranchID { get; init; } = string.Empty;
+        public string BranchName { get; init; } = string.Empty;
+        public string ProductID { get; init; } = string.Empty;
+        public string SKU { get; init; } = string.Empty;
+        public string ProductName { get; init; } = string.Empty;
+        public string AssignedWarehouseCode { get; init; } = string.Empty;
+        public string BatchNumber { get; init; } = string.Empty;
+        public string PurchaseOrderReference { get; init; } = string.Empty;
+        public DateTime? ManufactureDate { get; init; }
+        public DateTime? ExpiryDate { get; init; }
+        public int? DaysUntilExpiry { get; init; }
+        public decimal InitialQuantity { get; init; }
+        public decimal QuantityRemaining { get; init; }
+        public decimal UnitCostPrice { get; init; }
+        public string BatchStatus { get; init; } = string.Empty;
+    }
+
+    public sealed class StockAuditLedgerRow
+    {
+        public string MovementID { get; init; } = string.Empty;
+        public DateTime MovementAt { get; init; }
+        public string BranchID { get; init; } = string.Empty;
+        public string BranchName { get; init; } = string.Empty;
+        public string ProductID { get; init; } = string.Empty;
+        public string SKU { get; init; } = string.Empty;
+        public string ProductName { get; init; } = string.Empty;
+        public string BatchID { get; init; } = string.Empty;
+        public string MovementType { get; init; } = string.Empty;
+        public decimal QuantityDelta { get; init; }
+        public decimal BalanceBefore { get; init; }
+        public decimal BalanceAfter { get; init; }
+        public decimal UnitCostPrice { get; init; }
+        public decimal TotalValueDelta { get; init; }
+        public string ReferenceNumber { get; init; } = string.Empty;
+        public string Reason { get; init; } = string.Empty;
+        public string PerformedByUserID { get; init; } = string.Empty;
+        public string PerformedByName { get; init; } = string.Empty;
+        public string ApprovedByUserID { get; init; } = string.Empty;
+        public string Notes { get; init; } = string.Empty;
     }
 }

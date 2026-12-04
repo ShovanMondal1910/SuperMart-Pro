@@ -214,11 +214,35 @@ namespace SuperMart_Pro.View.Product
             var invList = InventoryController.GetBranchInventory(productID: _selectedProduct.ProductID);
             BranchInventoryDataGridView.DataSource = null;
             BranchInventoryDataGridView.DataSource = invList;
+            ConfigureGridColumns(BranchInventoryDataGridView, new (string Prop, string Header, float Weight, string? Format)[]
+            {
+                ("BranchID", "Branch", 70F, null),
+                ("StockQuantity", "On Hand", 72F, "N3"),
+                ("ReservedQuantity", "Reserved", 72F, "N3"),
+                ("AvailableForSaleQuantity", "Available", 76F, "N3"),
+                ("BranchReorderLevel", "Reorder Lvl", 78F, "N3"),
+                ("BranchSellingPriceOverride", "Price Override", 90F, "N2"),
+                ("AisleLocation", "Aisle", 80F, null),
+                ("BinCode", "Bin", 65F, null),
+                ("IsAvailableInBranch", "Sellable", 62F, null)
+            });
             BindSelectedBranchSettings(invList);
 
             var batches = InventoryController.GetBatches(productID: _selectedProduct.ProductID);
             BatchesDataGridView.DataSource = null;
             BatchesDataGridView.DataSource = batches;
+            ConfigureGridColumns(BatchesDataGridView, new (string Prop, string Header, float Weight, string? Format)[]
+            {
+                ("BatchID", "Batch ID", 82F, null),
+                ("BranchID", "Branch", 62F, null),
+                ("BatchNumber", "Batch / Lot #", 95F, null),
+                ("AssignedWarehouseCode", "Warehouse", 80F, null),
+                ("ExpiryDate", "Expiry Date", 82F, "yyyy-MM-dd"),
+                ("InitialQuantity", "Initial Qty", 72F, "N3"),
+                ("QuantityRemaining", "Remaining", 75F, "N3"),
+                ("UnitCostPrice", "Unit Cost", 72F, "N2"),
+                ("BatchStatus", "Status", 72F, null)
+            });
 
             _currentBarcodes = ProductController.GetProductBarcodes(_selectedProduct.ProductID);
             RefreshBarcodesGrid();
@@ -226,6 +250,18 @@ namespace SuperMart_Pro.View.Product
             var movements = InventoryController.GetStockMovements(productID: _selectedProduct.ProductID);
             MovementsDataGridView.DataSource = null;
             MovementsDataGridView.DataSource = movements;
+            ConfigureGridColumns(MovementsDataGridView, new (string Prop, string Header, float Weight, string? Format)[]
+            {
+                ("MovementAt", "Timestamp", 105F, "yyyy-MM-dd HH:mm"),
+                ("BranchID", "Branch", 62F, null),
+                ("MovementType", "Type", 100F, null),
+                ("QuantityDelta", "Delta", 58F, "+0.###;-0.###;0"),
+                ("BalanceAfter", "After", 58F, "N3"),
+                ("UnitCostPrice", "Unit Cost", 70F, "N2"),
+                ("TotalValueDelta", "Value Impact", 86F, "N2"),
+                ("ReferenceNumber", "Reference", 92F, null),
+                ("Reason", "Reason", 130F, null)
+            });
         }
 
         private void BindSelectedBranchSettings(List<BranchProductInventory>? cachedList = null)
@@ -473,6 +509,46 @@ namespace SuperMart_Pro.View.Product
         {
             BarcodesDataGridView.DataSource = null;
             BarcodesDataGridView.DataSource = _currentBarcodes.ToList();
+            ConfigureGridColumns(BarcodesDataGridView, new (string Prop, string Header, float Weight, string? Format)[]
+            {
+                ("ProductBarcodeID", "Barcode ID", 85F, null),
+                ("Barcode", "Barcode", 130F, null),
+                ("BarcodeType", "Format", 72F, null),
+                ("PackUnitName", "Pack Unit", 75F, null),
+                ("UnitMultiplier", "Multiplier", 75F, "N3"),
+                ("PackSellingPriceOverride", "Price Override", 95F, "N2"),
+                ("IsPrimary", "Primary", 62F, null),
+                ("IsActive", "Active", 60F, null)
+            });
+        }
+
+        private static void ConfigureGridColumns(
+            DataGridView grid,
+            (string Prop, string Header, float Weight, string? Format)[] specs)
+        {
+            var lookup = specs
+                .Select((s, idx) => new { s, idx })
+                .ToDictionary(x => x.s.Prop, x => x, StringComparer.OrdinalIgnoreCase);
+
+            foreach (DataGridViewColumn col in grid.Columns)
+            {
+                string key = string.IsNullOrWhiteSpace(col.DataPropertyName) ? col.Name : col.DataPropertyName;
+                if (lookup.TryGetValue(key, out var item))
+                {
+                    col.Visible = true;
+                    col.HeaderText = item.s.Header;
+                    col.FillWeight = item.s.Weight;
+                    col.DisplayIndex = item.idx;
+                    if (!string.IsNullOrWhiteSpace(item.s.Format))
+                    {
+                        col.DefaultCellStyle.Format = item.s.Format;
+                    }
+                }
+                else
+                {
+                    col.Visible = false;
+                }
+            }
         }
 
         private static void SelectComboText(ComboBox cb, string value, string fallback)

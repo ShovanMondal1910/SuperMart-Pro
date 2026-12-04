@@ -1,4 +1,4 @@
-﻿namespace SuperMart_Pro.View.Product
+namespace SuperMart_Pro.View.Product
 {
     partial class AddProductGUI
     {
@@ -63,6 +63,10 @@
             GenerateSKUbutton = new Button();
             SKUtextBox = new TextBox();
             SKUStatuslabel = new Label();
+            prodIdSpacer = new Panel();
+            skuSpacer = new Panel();
+            leftGroupSpacer = new Panel();
+            rightGroupSpacer = new Panel();
             labelBarcode = new Label();
             BarcodetextBox = new TextBox();
             BarcodeStatuslabel = new Label();
@@ -286,9 +290,25 @@
             mainScrollPanel.Dock = DockStyle.Fill;
             mainScrollPanel.Location = new Point(0, 74);
             mainScrollPanel.Name = "mainScrollPanel";
-            mainScrollPanel.Padding = new Padding(24, 16, 24, 16);
+            mainScrollPanel.Padding = new Padding(24, 14, 24, 20);
             mainScrollPanel.Size = new Size(1280, 684);
             mainScrollPanel.TabIndex = 0;
+            leftGroupSpacer.BackColor = Color.Transparent;
+            leftGroupSpacer.Dock = DockStyle.Top;
+            leftGroupSpacer.Name = "leftGroupSpacer";
+            leftGroupSpacer.Size = new Size(591, 12);
+            rightGroupSpacer.BackColor = Color.Transparent;
+            rightGroupSpacer.Dock = DockStyle.Top;
+            rightGroupSpacer.Name = "rightGroupSpacer";
+            rightGroupSpacer.Size = new Size(592, 12);
+            prodIdSpacer.BackColor = Color.Transparent;
+            prodIdSpacer.Dock = DockStyle.Right;
+            prodIdSpacer.Name = "prodIdSpacer";
+            prodIdSpacer.Size = new Size(6, 26);
+            skuSpacer.BackColor = Color.Transparent;
+            skuSpacer.Dock = DockStyle.Right;
+            skuSpacer.Name = "skuSpacer";
+            skuSpacer.Size = new Size(6, 26);
             // 
             // columnsTable
             // 
@@ -312,6 +332,7 @@
             leftColumnPanel.AutoSize = true;
             leftColumnPanel.AutoSizeMode = AutoSizeMode.GrowAndShrink;
             leftColumnPanel.Controls.Add(classGroupBox);
+            leftColumnPanel.Controls.Add(leftGroupSpacer);
             leftColumnPanel.Controls.Add(identityGroupBox);
             leftColumnPanel.Dock = DockStyle.Top;
             leftColumnPanel.Location = new Point(3, 3);
@@ -646,8 +667,9 @@
             // 
             // prodIdRow
             // 
-            prodIdRow.Controls.Add(GenerateProductIDbutton);
             prodIdRow.Controls.Add(ProductIDtextBox);
+            prodIdRow.Controls.Add(prodIdSpacer);
+            prodIdRow.Controls.Add(GenerateProductIDbutton);
             prodIdRow.Dock = DockStyle.Fill;
             prodIdRow.Location = new Point(148, 3);
             prodIdRow.Name = "prodIdRow";
@@ -656,12 +678,19 @@
             // 
             // GenerateProductIDbutton
             // 
+            GenerateProductIDbutton.BackColor = Color.FromArgb(236, 240, 245);
             GenerateProductIDbutton.Dock = DockStyle.Right;
-            GenerateProductIDbutton.Location = new Point(324, 0);
+            GenerateProductIDbutton.FlatAppearance.BorderColor = Color.FromArgb(203, 213, 225);
+            GenerateProductIDbutton.FlatAppearance.BorderSize = 1;
+            GenerateProductIDbutton.FlatStyle = FlatStyle.Flat;
+            GenerateProductIDbutton.Font = new Font("Times New Roman", 9F, FontStyle.Bold);
+            GenerateProductIDbutton.ForeColor = Color.FromArgb(24, 49, 83);
+            GenerateProductIDbutton.Location = new Point(320, 0);
             GenerateProductIDbutton.Name = "GenerateProductIDbutton";
-            GenerateProductIDbutton.Size = new Size(92, 26);
-            GenerateProductIDbutton.TabIndex = 0;
+            GenerateProductIDbutton.Size = new Size(96, 26);
+            GenerateProductIDbutton.TabIndex = 1;
             GenerateProductIDbutton.Text = "Generate";
+            GenerateProductIDbutton.UseVisualStyleBackColor = false;
             // 
             // ProductIDtextBox
             // 
@@ -692,8 +721,9 @@
             // 
             // skuRow
             // 
-            skuRow.Controls.Add(GenerateSKUbutton);
             skuRow.Controls.Add(SKUtextBox);
+            skuRow.Controls.Add(skuSpacer);
+            skuRow.Controls.Add(GenerateSKUbutton);
             skuRow.Dock = DockStyle.Fill;
             skuRow.Location = new Point(148, 53);
             skuRow.Name = "skuRow";
@@ -702,12 +732,19 @@
             // 
             // GenerateSKUbutton
             // 
+            GenerateSKUbutton.BackColor = Color.FromArgb(236, 240, 245);
             GenerateSKUbutton.Dock = DockStyle.Right;
-            GenerateSKUbutton.Location = new Point(324, 0);
+            GenerateSKUbutton.FlatAppearance.BorderColor = Color.FromArgb(203, 213, 225);
+            GenerateSKUbutton.FlatAppearance.BorderSize = 1;
+            GenerateSKUbutton.FlatStyle = FlatStyle.Flat;
+            GenerateSKUbutton.Font = new Font("Times New Roman", 9F, FontStyle.Bold);
+            GenerateSKUbutton.ForeColor = Color.FromArgb(24, 49, 83);
+            GenerateSKUbutton.Location = new Point(320, 0);
             GenerateSKUbutton.Name = "GenerateSKUbutton";
-            GenerateSKUbutton.Size = new Size(92, 26);
-            GenerateSKUbutton.TabIndex = 0;
+            GenerateSKUbutton.Size = new Size(96, 26);
+            GenerateSKUbutton.TabIndex = 1;
             GenerateSKUbutton.Text = "Auto SKU";
+            GenerateSKUbutton.UseVisualStyleBackColor = false;
             // 
             // SKUtextBox
             // 
@@ -824,19 +861,33 @@
             // 
             // ClearImagebutton
             // 
-            ClearImagebutton.Location = new Point(124, 52);
+            ClearImagebutton.BackColor = Color.FromArgb(254, 242, 242);
+            ClearImagebutton.FlatAppearance.BorderColor = Color.FromArgb(252, 165, 165);
+            ClearImagebutton.FlatAppearance.BorderSize = 1;
+            ClearImagebutton.FlatStyle = FlatStyle.Flat;
+            ClearImagebutton.Font = new Font("Times New Roman", 9F, FontStyle.Bold);
+            ClearImagebutton.ForeColor = Color.FromArgb(185, 28, 28);
+            ClearImagebutton.Location = new Point(124, 54);
             ClearImagebutton.Name = "ClearImagebutton";
-            ClearImagebutton.Size = new Size(110, 30);
-            ClearImagebutton.TabIndex = 0;
+            ClearImagebutton.Size = new Size(116, 30);
+            ClearImagebutton.TabIndex = 1;
             ClearImagebutton.Text = "Clear Image";
+            ClearImagebutton.UseVisualStyleBackColor = false;
             // 
             // BrowseImagebutton
             // 
+            BrowseImagebutton.BackColor = Color.FromArgb(236, 240, 245);
+            BrowseImagebutton.FlatAppearance.BorderColor = Color.FromArgb(203, 213, 225);
+            BrowseImagebutton.FlatAppearance.BorderSize = 1;
+            BrowseImagebutton.FlatStyle = FlatStyle.Flat;
+            BrowseImagebutton.Font = new Font("Times New Roman", 9F, FontStyle.Bold);
+            BrowseImagebutton.ForeColor = Color.FromArgb(24, 49, 83);
             BrowseImagebutton.Location = new Point(124, 14);
             BrowseImagebutton.Name = "BrowseImagebutton";
-            BrowseImagebutton.Size = new Size(110, 30);
-            BrowseImagebutton.TabIndex = 1;
+            BrowseImagebutton.Size = new Size(116, 30);
+            BrowseImagebutton.TabIndex = 0;
             BrowseImagebutton.Text = "Browse Image";
+            BrowseImagebutton.UseVisualStyleBackColor = false;
             // 
             // ProductPictureBox
             // 
@@ -871,6 +922,7 @@
             rightColumnPanel.AutoSize = true;
             rightColumnPanel.AutoSizeMode = AutoSizeMode.GrowAndShrink;
             rightColumnPanel.Controls.Add(policyGroupBox);
+            rightColumnPanel.Controls.Add(rightGroupSpacer);
             rightColumnPanel.Controls.Add(pricingGroupBox);
             rightColumnPanel.Dock = DockStyle.Top;
             rightColumnPanel.Location = new Point(610, 3);
@@ -1621,6 +1673,10 @@
         private System.Windows.Forms.TextBox SKUtextBox;
         private System.Windows.Forms.Button GenerateSKUbutton;
         private System.Windows.Forms.Label SKUStatuslabel;
+        private System.Windows.Forms.Panel prodIdSpacer;
+        private System.Windows.Forms.Panel skuSpacer;
+        private System.Windows.Forms.Panel leftGroupSpacer;
+        private System.Windows.Forms.Panel rightGroupSpacer;
         private System.Windows.Forms.Label labelBarcode;
         private System.Windows.Forms.TextBox BarcodetextBox;
         private System.Windows.Forms.Label BarcodeStatuslabel;
