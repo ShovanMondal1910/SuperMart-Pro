@@ -19,7 +19,7 @@ namespace SuperMart_Pro
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
             Application.SetDefaultFont(new System.Drawing.Font("Times New Roman", 10F, System.Drawing.FontStyle.Regular));
-            Application.Run(new AddProductGUI());
+            Application.Run(new BranchStockManagerGUI());
         }
     }
 }
